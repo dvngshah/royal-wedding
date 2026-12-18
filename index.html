@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Devang & Dhroovi · શાહી વિવાહ · The Royal Wedding</title>
-<meta name="description" content="ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્નનું શાહી આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ — The royal wedding of Devang &amp; Dhroovi · Thursday, 28 January 2027 · Ahmedabad">
+<title>Devang & Dhroovi · Wedding Invitation · શુભ વિવાહ</title>
+<meta name="description" content="ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્નનું આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ — The wedding of Devang &amp; Dhroovi · Thursday, 28 January 2027 · Ahmedabad">
 <meta name="theme-color" content="#1c0509">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Devang &amp; Dhroovi · The Royal Wedding · શાહી વિવાહ">
+<meta property="og:title" content="Devang &amp; Dhroovi · Wedding Invitation · શુભ વિવાહ">
 <meta property="og:description" content="Thursday, 28 January 2027 · Ahmedabad — ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ">
 <meta property="og:url" content="https://dvngshah.github.io/royal-wedding/">
 <meta property="og:image" content="https://dvngshah.github.io/royal-wedding/assets/og.jpg">
@@ -278,6 +278,11 @@ html{font-synthesis-style:none}
 [lang="en"]{letter-spacing:.01em !important}
 /* lightweight: scenes far from the screen are not painted (keeps phone memory low) */
 .scene:not(.is-near){visibility:hidden}
+/* phones: lightweight mode — no forced GPU layers, nothing animates while off screen */
+@media (max-width:767px),(hover:none) and (pointer:coarse){
+  *,*::before,*::after{will-change:auto !important}
+  .scene:not(.is-near) *,.scene:not(.is-near) *::before,.scene:not(.is-near) *::after{animation-play-state:paused !important}
+}
 
 /* ==== src/scenes/gate/scene.css ==== */
 /* ===================== gate — the sealed palace doors (fixed overlay) ===================== */
@@ -424,7 +429,7 @@ html{font-synthesis-style:none}
 /* ============ HERO — the palace at night ============ */
 .scene-hero{--scene-bg:linear-gradient(180deg,#0b0a1e 0%,#151238 55%,#1d0b2b 100%);--scene-bg-top:#0b0a1e;
   --hero-tw:clamp(300px,34vw,520px)}
-.scene-hero .hero-track{position:relative;height:230vh;height:230lvh}
+.scene-hero .hero-track{position:relative;height:160vh;height:160lvh}
 .scene-hero .hero-stage{background:linear-gradient(180deg,#0b0a1e 0%,#13113a 42%,#241040 74%,#1d0b2b 100%)}
 
 /* ---- sky ---- */
@@ -577,7 +582,7 @@ html{font-synthesis-style:none}
    darshan — the haveli sanctum (symbolic darshan, pichwai tradition)
    =================================================================== */
 .scene-darshan{--scene-bg:linear-gradient(180deg,#06231c 0%,#072a21 50%,#0a3329 100%);--scene-bg-top:#06231c}
-.darshan-track{position:relative;height:240vh;height:240lvh}
+.darshan-track{position:relative;height:160vh;height:160lvh}
 .darshan-stage{background:linear-gradient(180deg,#06231c 0%,#072a21 46%,#0a3329 100%)}
 
 /* ---------- wall ---------- */
@@ -904,7 +909,7 @@ html{font-synthesis-style:none}
 @media (min-width:900px) and (min-aspect-ratio:5/4){
   .scene-royals{--royals-fw:min(20vw,31.5svh);--royals-gap:clamp(150px,12.5vw,210px)}
 }
-.scene-royals .royals-track{position:relative;height:320vh;height:320lvh}
+.scene-royals .royals-track{position:relative;height:200vh;height:200lvh}
 .scene-royals .royals-stage{background:#1d0b2b}
 
 /* ---------- back wall ---------- */
@@ -1085,7 +1090,7 @@ html{font-synthesis-style:none}
   --mc:min(21.6vw,98px);                 /* countdown coin diameter */
 }
 .scene-muhurat [hidden]{display:none !important}
-.scene-muhurat .muhurat-track{position:relative;height:260vh;height:260lvh}
+.scene-muhurat .muhurat-track{position:relative;height:170vh;height:170lvh}
 
 /* ---------------- the night sky ---------------- */
 .scene-muhurat .muhurat-stage{background:
@@ -1265,7 +1270,7 @@ html.reduce .scene-muhurat *,html.reduce .scene-muhurat *::before{animation:none
 .scene-procession .procession-defs{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ---------- set piece ---------- */
-.scene-procession .procession-track{position:relative;height:320vh;height:320svh}
+.scene-procession .procession-track{position:relative;height:200vh;height:200svh}
 .scene-procession .procession-stage{background:#5a0f20}
 
 /* sky */
@@ -1449,7 +1454,7 @@ html.reduce .scene-muhurat *,html.reduce .scene-muhurat *::before{animation:none
    ===================================================================== */
 .scene-sangeet{--scene-bg:linear-gradient(180deg,#0b1230 0%,#0b1230 55%,#0a1b3d 100%);--scene-bg-top:#0b1230;
   --u:min(.2564vw,.1185vh);--u:min(.2564vw,.1185svh)}
-.sangeet-track{position:relative;height:300vh;height:300lvh}
+.sangeet-track{position:relative;height:190vh;height:190lvh}
 .sangeet-stage{background:radial-gradient(90% 60% at 50% 62%,#16245a 0%,#0e1740 45%,#0b1230 80%)}
 .sangeet-defs{position:absolute;width:0;height:0;overflow:hidden}
 .sangeet-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(11,21,52,0),#0b1534 92%)}
@@ -1818,7 +1823,7 @@ html.reduce .scene-mangalik *{animation:none !important}
 .scene-wedding .wedding-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .scene-wedding .wedding-track{position:relative}
 .scene-wedding .wedding-stage{z-index:1;background:#2a0710}
-.scene-wedding .wedding-film{height:250vh;height:250svh}
+.scene-wedding .wedding-film{height:150vh;height:150svh}
 html.reduce .scene-wedding .wedding-film{height:20vh;height:20svh}
 
 /* ---------- sky + hall ---------- */
@@ -1970,7 +1975,7 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
 .scene-court .court-head{margin-bottom:0}
 
 /* ---------- the sticky stage ---------- */
-.scene-court .court-track{position:relative;height:300vh;height:300lvh}
+.scene-court .court-track{position:relative;height:190vh;height:190lvh}
 .scene-court .court-stage{z-index:1}
 .scene-court .court-aura{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(48% 36% at 50% 34%,rgba(246,198,90,.2),rgba(246,198,90,.06) 55%,transparent 75%),
@@ -2124,7 +2129,7 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
   --finale-name-en:clamp(28px,min(8.4vw,5.6svh),62px);
 }
 .scene-finale .finale-defs{position:absolute;width:0;height:0;overflow:hidden}
-.scene-finale .finale-track{position:relative;height:230vh;height:230lvh}
+.scene-finale .finale-track{position:relative;height:160vh;height:160lvh}
 .scene-finale .finale-stage{
   background:linear-gradient(180deg,#0b0a1e 0%,#0f0d2a 30%,#1a1036 52%,#2a1238 66%,#170b24 78%,#0a0716 88%,#050410 100%)}
 
@@ -5825,7 +5830,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('સંગીત અને નૃત્યની સાંજ', 'An evening of music & dance'),
       time: B('સાંજે ૭:૦૦ કલાકે', '7:00 pm'),
       start: '2027-01-26T19:00:00+05:30', hours: 4,
-      desc: B('સૂર, તાલ અને નૃત્યથી સજેલી એક શાહી સાંજ — બંને પરિવારો સાથે.', 'A royal evening of music, rhythm and dance with both families.')
+      desc: B('સૂર, તાલ અને નૃત્યથી સજેલી એક યાદગાર સાંજ — બંને પરિવારો સાથે.', 'A memorable evening of music, rhythm and dance with both families.')
     },
     ganesh: {
       id: 'ganesh', day: 'mangalik', venue: 'home',
@@ -5881,7 +5886,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('વરરાજાની જાનનું પ્રસ્થાન', 'The groom’s procession departs'),
       time: B('બપોરે ૨:૦૦ કલાકે', '2:00 pm'),
       start: '2027-01-28T14:00:00+05:30', hours: 2,
-      desc: B('ઢોલ-શરણાઈના સૂરે વરરાજાની જાનનું શાહી પ્રસ્થાન.', 'The groom’s royal procession sets out to the beat of dhol and shehnai.')
+      desc: B('ઢોલ-શરણાઈના સૂરે વરરાજાની જાનનું ધામધૂમથી પ્રસ્થાન.', 'The groom’s procession sets out to the beat of dhol and shehnai.')
     },
     hastmelap: {
       id: 'hastmelap', day: 'wedding', venue: 'pacific', star: true,
@@ -5907,7 +5912,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       id: 'sangeet', n: 1, ord: B('પ્રથમ દિવસ', 'Day One'),
       date: { iso: '2027-01-26', d: B('૨૬', '26'), month: B('જાન્યુઆરી', 'January'), year: B('૨૦૨૭', '2027'), weekday: B('મંગળવાર', 'Tuesday'), full: B('મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭', 'Tuesday, 26 January 2027'), short: B('૨૬ જાન્યુ.', '26 Jan') },
       title: B('સંગીત સંધ્યા', 'Sangeet Sandhya'),
-      tagline: B('સૂર અને તાલની શાહી સાંજ', 'A Royal Night of Music'),
+      tagline: B('સૂર અને તાલની સાંજ', 'A Night of Music & Dance'),
       invite: B('ચિ. દેવાંગ સંગ ચિ. ધ્રુવીના શુભ લગ્ન પ્રસંગ નિમિત્તે યોજેલ સંગીત સંધ્યામાં પધારવા ભાવભર્યું આમંત્રણ છે.', 'You are warmly invited to the Sangeet Sandhya, a musical evening celebrating the wedding of Chi. Devang and Chi. Dhroovi.'),
       groups: [{ venue: 'sakamba', events: ['sangeet'] }]
     },
@@ -5926,7 +5931,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       id: 'wedding', n: 3, ord: B('તૃતીય દિવસ', 'Day Three'),
       date: { iso: '2027-01-28', d: B('૨૮', '28'), month: B('જાન્યુઆરી', 'January'), year: B('૨૦૨૭', '2027'), weekday: B('ગુરુવાર', 'Thursday'), full: B('ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'Thursday, 28 January 2027'), short: B('૨૮ જાન્યુ.', '28 Jan') },
       title: B('શુભ લગ્ન', 'Shubh Lagna'),
-      tagline: B('શાહી લગ્નોત્સવ', 'The Royal Wedding'),
+      tagline: B('શુભ લગ્નોત્સવ', 'The Wedding Ceremony'),
       invite: B('આ શુભ પ્રસંગે નવદંપતીને આશીર્વાદ આપવા પધારશોજી.', 'We request the honour of your presence to bless the newly-weds.'),
       groups: [{ venue: 'pacific', events: ['jaan', 'hastmelap', 'dinner'] }]
     }
@@ -5934,21 +5939,21 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 
   /* ---------------- the couple ---------------- */
   var couple = {
-    house: B('શાહ પરિવાર', 'The House of Shah'),
+    house: B('શાહ પરિવાર', 'The Shah Family'),
     and: B('અને', '&'),
     'with': B('સંગ', 'with'),
     both: B('દેવાંગ અને ધ્રુવી', 'Devang & Dhroovi'),
     groom: {
       name: B('દેવાંગ', 'Devang'),
       full: B('ચિ. દેવાંગ', 'Chi. Devang'),
-      title: B('વરરાજા', 'The King'),
+      title: B('વરરાજા', 'The Groom'),
       role: B('વરરાજા', 'The Groom'),
       parents: B('અ.સૌ. હેમાક્ષીબેન તથા શ્રી સમીરભાઈ શાહના સુપુત્ર', 'Son of A.Sau. Hemakshiben & Shri Samirbhai Shah')
     },
     bride: {
       name: B('ધ્રુવી', 'Dhroovi'),
       full: B('ચિ. ધ્રુવી', 'Chi. Dhroovi'),
-      title: B('રાજરાણી', 'The Queen'),
+      title: B('કન્યા', 'The Bride'),
       role: B('નવવધૂ', 'The Bride'),
       parents: B('અ.સૌ. મેઘનાબેન તથા શ્રી ચેતનભાઈ શાહની સુપુત્રી', 'Daughter of A.Sau. Meghnaben & Shri Chetanbhai Shah')
     }
@@ -5996,14 +6001,14 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   /* ---------------- interface copy ---------------- */
   var ui = {
     gate: {
-      kicker: B('શાહ પરિવાર તરફથી', 'From the House of Shah'),
-      title: B('શાહી આમંત્રણ', 'A Royal Invitation'),
+      kicker: B('શાહ પરિવાર તરફથી', 'From the Shah Family'),
+      title: B('લગ્ન આમંત્રણ', 'A Wedding Invitation'),
       cta: B('મહોર ખોલીને પધારો', 'Break the seal to enter'),
       loading: B('મહેલ સજી રહ્યો છે…', 'The palace is being adorned…')
     },
     hero: {
-      title: B('શાહી વિવાહ', 'The Royal Wedding'),
-      sub: B('શાહ પરિવારનો શાહી ઉત્સવ', 'A royal celebration of the House of Shah'),
+      title: B('શુભ વિવાહ', 'The Wedding Celebration'),
+      sub: B('શાહ પરિવારનો શુભ પ્રસંગ', 'A joyous occasion for the Shah family'),
       date: B('ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'Thursday, 28 January 2027'),
       city: B('અમદાવાદ', 'Ahmedabad'),
       scroll: B('ઉત્સવમાં પધારો', 'Scroll to enter the celebration')
@@ -6014,12 +6019,12 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       hint: B('ઘંટ વગાડો', 'Ring the bell')
     },
     decree: {
-      eyebrow: B('શાહી ફરમાન', 'The Royal Decree'),
+      eyebrow: B('શુભ સંદેશ', 'The Joyful News'),
       title: B('॥ શુભ લગ્ન ॥', 'The Auspicious Wedding')
     },
     royals: {
-      eyebrow: B('અમારા રાજા અને રાણી', 'Our King & Queen'),
-      title: B('વરરાજા અને રાજરાણી', 'The King & The Queen')
+      eyebrow: B('અમારા વર અને કન્યા', 'Meet the Couple'),
+      title: B('વરરાજા અને કન્યા', 'The Groom & The Bride')
     },
     muhurat: {
       eyebrow: B('તારીખ નોંધી રાખશોજી', 'Save the date'),
@@ -6034,17 +6039,17 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       done: B('શુભ લગ્ન સંપન્ન', 'Happily married — thank you for your blessings')
     },
     fest: {
-      eyebrow: B('શાહી ઉત્સવ', 'The Royal Festivities'),
+      eyebrow: B('લગ્નોત્સવ', 'The Festivities'),
       title: B('ઉત્સવના ત્રણ દિવસ', 'Three Days of Celebration'),
       sub: B('દરેક પ્રસંગે આપની હાજરી અમારું સૌભાગ્ય', 'Your presence at every occasion will be our honour')
     },
     route: {
       eyebrow: B('શુભ સ્થળ', 'The Venues'),
-      title: B('શાહી માર્ગ', 'The Royal Route'),
+      title: B('સ્થળ અને માર્ગ', 'Venue & Directions'),
       sub: B('ચાર સ્થળ, એક ઉત્સવ', 'Four venues, one celebration')
     },
     court: {
-      eyebrow: B('શાહ પરિવાર', 'The House of Shah'),
+      eyebrow: B('શાહ પરિવાર', 'The Shah Family'),
       title: B('સ્નેહ સાથે', 'With Love')
     },
     finale: {
@@ -6081,16 +6086,16 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 
   /* chapter list for navigation (DOM order of the scenes) */
   var chapters = [
-    { id: 'hero', t: B('શાહી વિવાહ', 'The Royal Wedding') },
+    { id: 'hero', t: B('શુભ વિવાહ', 'The Wedding Celebration') },
     { id: 'darshan', t: B('મંગલ દર્શન', 'Darshan') },
-    { id: 'decree', t: B('શાહી ફરમાન', 'The Royal Decree') },
-    { id: 'royals', t: B('વરરાજા અને રાજરાણી', 'The King & The Queen') },
+    { id: 'decree', t: B('શુભ સંદેશ', 'The Joyful News') },
+    { id: 'royals', t: B('વરરાજા અને કન્યા', 'The Groom & The Bride') },
     { id: 'muhurat', t: B('શુભ મુહૂર્ત', 'The Auspicious Hour') },
-    { id: 'procession', t: B('શાહી ઉત્સવ', 'The Royal Festivities') },
+    { id: 'procession', t: B('લગ્નોત્સવ', 'The Festivities') },
     { id: 'sangeet', t: B('સંગીત સંધ્યા', 'Sangeet Sandhya'), date: B('૨૬ જાન્યુ.', '26 Jan') },
     { id: 'mangalik', t: B('માંગલિક પ્રસંગો', 'Mangalik Prasango'), date: B('૨૭ જાન્યુ.', '27 Jan') },
     { id: 'wedding', t: B('શુભ લગ્ન', 'Shubh Lagna'), date: B('૨૮ જાન્યુ.', '28 Jan') },
-    { id: 'court', t: B('શાહ પરિવાર', 'The House of Shah') },
+    { id: 'court', t: B('શાહ પરિવાર', 'The Shah Family') },
     { id: 'finale', t: B('આપની પ્રતીક્ષામાં', 'Awaiting You') }
   ];
 
@@ -6101,7 +6106,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       preferLocal: false
     },
     wedding: { iso: '2027-01-28T18:15:00+05:30' },
-    share: B('ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્નનું શાહી આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'You are invited to the royal wedding of Devang & Dhroovi · Thursday, 28 January 2027'),
+    share: B('ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્નનું આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'You are invited to the wedding of Devang & Dhroovi · Thursday, 28 January 2027'),
     couple: couple,
     decree: decree,
     days: days,
@@ -6662,7 +6667,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       if (!on) return;
       const dt = prev ? Math.min(0.05, (t - prev) / 1000) : 0; prev = t;
       if (atEnd() || sheetOpen() || D.hidden) { stop(); last = Date.now(); return; }
-      acc += (W.innerHeight / 7) * dt;
+      acc += (W.innerHeight / 6) * dt;
       const n = Math.floor(acc);
       if (n >= 1) { acc -= n; W.scrollBy(0, n); }
       raf = requestAnimationFrame(tick);
@@ -6673,6 +6678,19 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       on = true; prev = 0; acc = 0; raf = requestAnimationFrame(tick);
     }, 400);
     R.on('reveal', function () { armed = true; last = Date.now(); });
+    /* phones: stop endless CSS animations on big elements (slow mandala spins, glows) — they hold large GPU layers */
+    R.on('reveal', function () {
+      if (!R.isMobile()) return;
+      setTimeout(function () {
+        try {
+          const big = W.innerWidth * W.innerHeight * 0.3;
+          D.getAnimations().forEach(function (a) {
+            const t = a.effect && a.effect.target; if (!t || !a.effect.getTiming || a.effect.getTiming().iterations !== Infinity) return;
+            const r = t.getBoundingClientRect(); if (r.width * r.height > big) a.cancel();
+          });
+        } catch (e) { /* older browsers: skip */ }
+      }, 1200);
+    });
     R.autoScroll = { stop: stop, isOn: function () { return on; } };
   })();
 
@@ -6839,7 +6857,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   const reduced = function () { return !!R.reduce; };
   let MOBILE = isMobile(), CAP = caps(), errs = 0;
   function isMobile() { try { return R.isMobile ? R.isMobile() : W.innerWidth < 768; } catch (e) { return W.innerWidth < 768; } }
-  function caps() { return MOBILE ? { petals: 70, sparks: 90, conf: 160, fw: 320, emb: 80 } : { petals: 260, sparks: 260, conf: 600, fw: 900, emb: 240 }; }
+  function caps() { return MOBILE ? { petals: 40, sparks: 50, conf: 90, fw: 160, emb: 40 } : { petals: 260, sparks: 260, conf: 600, fw: 900, emb: 240 }; }
   function dprFor(w, h) {
     let d = Math.min(W.devicePixelRatio || 1, MOBILE ? 1 : 1.5);
     const max = MOBILE ? 0.9e6 : 2.6e6;
@@ -7837,6 +7855,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   function layer(box, type, opts) {
     if (!box || !box.appendChild) { console.warn('[Royal.fx] layer(): no container for "' + type + '"'); return stubHandle(type); }
     if (!TYPES[type]) { console.warn('[Royal.fx] layer(): unknown type "' + type + '" — use ' + Object.keys(TYPES).join(', ')); return stubHandle(type); }
+    if (MOBILE) return stubHandle(type);   /* phones: no per-scene effect canvases at all (memory) */
     let L;
     try { L = new Layer(box, type, opts); } catch (e) { fail(e); return stubHandle(type); }
     const h = {
@@ -8377,8 +8396,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   'use strict';
 
   Royal.copy('hero', {
-    crownKing: { gu: 'વરરાજાનો મુગટ', en: 'The King’s crown' },
-    crownQueen: { gu: 'રાજરાણીનો મુગટ', en: 'The Queen’s crown' }
+    crownKing: { gu: 'વરરાજાનો મુગટ', en: 'The groom’s crown' },
+    crownQueen: { gu: 'કન્યાનો મુગટ', en: 'The bride’s crown' }
   });
 
   function f(n) { return Math.round(n * 10) / 10; }
@@ -9265,8 +9284,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   'use strict';
 
   Royal.copy('decree', {
-    sealLabel: { gu: 'શાહી મહોર — સ્પર્શ કરો', en: 'The royal seal — tap it' },
-    sealHint: { gu: 'શાહી મહોરને સ્પર્શ કરો', en: 'Touch the royal seal' }
+    sealLabel: { gu: 'મંગલ મહોર — સ્પર્શ કરો', en: 'The seal — tap it' },
+    sealHint: { gu: 'મહોરને સ્પર્શ કરો', en: 'Touch the seal' }
   });
 
   Royal.scene('decree', {
@@ -10096,7 +10115,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 (function () {
   'use strict';
   Royal.copy('procession', {
-    greet: { gu: 'શાહી ગજરાજને વધાવો', en: 'Greet the royal elephant' },
+    greet: { gu: 'ગજરાજને વધાવો', en: 'Greet the elephant' },
     drum: { gu: 'ઢોલ વગાડો', en: 'Beat the dhol' },
     nav: { gu: 'ઉત્સવના ત્રણ દિવસ', en: 'The three days' }
   });
