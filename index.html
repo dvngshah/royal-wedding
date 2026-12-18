@@ -7,9 +7,13 @@
 <meta name="description" content="ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્નનું શાહી આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ — The royal wedding of Devang &amp; Dhroovi · Thursday, 28 January 2027 · Ahmedabad">
 <meta name="theme-color" content="#1c0509">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Devang &amp; Dhroovi · શાહી વિવાહ · The Royal Wedding">
-<meta property="og:description" content="ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ — Thursday, 28 January 2027 · Ahmedabad">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:title" content="Devang &amp; Dhroovi · The Royal Wedding · શાહી વિવાહ">
+<meta property="og:description" content="Thursday, 28 January 2027 · Ahmedabad — ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ">
+<meta property="og:url" content="https://dvngshah.github.io/royal-wedding/">
+<meta property="og:image" content="https://dvngshah.github.io/royal-wedding/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a0710'/%3E%3Cpath d='M11 44 7 19l14 11 11-19 11 19 14-11-4 25z' fill='%23e2bd63'/%3E%3Crect x='11' y='46' width='42' height='6' rx='2' fill='%23e2bd63'/%3E%3Ccircle cx='32' cy='36' r='3.4' fill='%23c62a47'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <script>document.documentElement.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}</script>
@@ -272,6 +276,8 @@ html.fx-top #fx-root{z-index:calc(var(--z-gate) + 1)}
 html{font-synthesis-style:none}
 /* second lines now carry Gujarati: no tracking-out (it breaks up the script) */
 [lang="en"]{letter-spacing:.01em !important}
+/* lightweight: scenes far from the screen are not painted (keeps phone memory low) */
+.scene:not(.is-near){visibility:hidden}
 
 /* ==== src/scenes/gate/scene.css ==== */
 /* ===================== gate — the sealed palace doors (fixed overlay) ===================== */
@@ -6642,6 +6648,34 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     }
   }
 
+  /* ---------- auto-scroll: after 5 s without a touch, wheel or key, the page glides on by itself (about a screen every 7 s);
+     any touch stops it at once, and it resumes after another 5 quiet seconds ---------- */
+  (function autoScroll() {
+    const IDLE = 5000;
+    let last = Date.now(), on = false, armed = false, raf = 0, prev = 0, acc = 0;
+    function stop() { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function poke() { last = Date.now(); if (on) stop(); }
+    ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(function (t) { W.addEventListener(t, poke, { passive: true, capture: true }); });
+    function atEnd() { return W.innerHeight + W.scrollY >= D.documentElement.scrollHeight - 2; }
+    function sheetOpen() { return !!(R.chrome && R.chrome.isOpen && R.chrome.isOpen()); }
+    function tick(t) {
+      if (!on) return;
+      const dt = prev ? Math.min(0.05, (t - prev) / 1000) : 0; prev = t;
+      if (atEnd() || sheetOpen() || D.hidden) { stop(); last = Date.now(); return; }
+      acc += (W.innerHeight / 7) * dt;
+      const n = Math.floor(acc);
+      if (n >= 1) { acc -= n; W.scrollBy(0, n); }
+      raf = requestAnimationFrame(tick);
+    }
+    setInterval(function () {
+      if (!armed || on || D.hidden || html.classList.contains('is-locked') || sheetOpen()) return;
+      if (Date.now() - last < IDLE || atEnd()) return;
+      on = true; prev = 0; acc = 0; raf = requestAnimationFrame(tick);
+    }, 400);
+    R.on('reveal', function () { armed = true; last = Date.now(); });
+    R.autoScroll = { stop: stop, isOn: function () { return on; } };
+  })();
+
   R.boot = function () {
     if (R._booted) return; R._booted = true;
     hydrate(D);
@@ -6805,10 +6839,10 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   const reduced = function () { return !!R.reduce; };
   let MOBILE = isMobile(), CAP = caps(), errs = 0;
   function isMobile() { try { return R.isMobile ? R.isMobile() : W.innerWidth < 768; } catch (e) { return W.innerWidth < 768; } }
-  function caps() { return MOBILE ? { petals: 140, sparks: 150, conf: 340, fw: 650, emb: 150 } : { petals: 260, sparks: 260, conf: 600, fw: 900, emb: 240 }; }
+  function caps() { return MOBILE ? { petals: 70, sparks: 90, conf: 160, fw: 320, emb: 80 } : { petals: 260, sparks: 260, conf: 600, fw: 900, emb: 240 }; }
   function dprFor(w, h) {
-    let d = Math.min(W.devicePixelRatio || 1, MOBILE ? 1.5 : 2);
-    const max = MOBILE ? 1.6e6 : 4.2e6;
+    let d = Math.min(W.devicePixelRatio || 1, MOBILE ? 1 : 1.5);
+    const max = MOBILE ? 0.9e6 : 2.6e6;
     if (w * h * d * d > max) d = Math.max(0.75, Math.sqrt(max / (w * h)));
     return d;
   }
@@ -7316,7 +7350,12 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     this.T.draw(this, this.g, this.dpr);
   };
   Layer.prototype.step = function (dt) {
-    if (this.dead || !this.w || reduced() || !this.visible()) return false;
+    if (this.dead || reduced()) return false;
+    if (!this.visible()) {   /* asleep: hand the canvas memory back (phones crash when many big canvases pile up) */
+      if (this.cv.width > 1) { this.cv.width = this.cv.height = 1; this.w = this.h = 0; }
+      return false;
+    }
+    if (!this.w && !this.measure()) return false;
     const T = this.T;
     const busy = T.ambient ? (this.running || this.alpha > 0.004) : (T.busy(this) || this.q.length > 0);
     if (!busy) { if (this.dirty) { this.clear(); this.dirty = false; } this.alpha = 0; return false; }
