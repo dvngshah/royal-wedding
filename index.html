@@ -364,6 +364,17 @@ html{font-synthesis-style:none}
 .scene-gate .gate-title > [lang="gu"]{font-size:clamp(38px,10.6vw,74px);line-height:1.34;font-weight:800}
 .scene-gate .gate-title > [lang="en"]{font-family:var(--f-deco);font-weight:700;font-size:clamp(12.5px,3.4vw,21px);letter-spacing:.3em;color:var(--cream);padding-left:.3em}
 .scene-gate .gate-title,.scene-gate .gate-kicker{text-shadow:0 2px 14px rgba(10,2,4,.85)}
+/* personal greeting (named links only): a handwritten "Dear …," above the kicker */
+.scene-gate .gate-dear{gap:.08em;width:100%;max-width:26em;margin:0;text-shadow:0 2px 14px rgba(10,2,4,.85);text-wrap:balance;word-break:break-word;overflow-wrap:anywhere}
+.scene-gate .gate-dear[hidden]{display:none}
+.scene-gate .gate-dear > [lang] *{font-family:inherit}   /* the split words must not fall back to :lang() fonts */
+.scene-gate .gate-dear > [lang="gu"]{font-family:var(--f-script);font-size:clamp(28px,7.8vw,44px);line-height:1.16;color:var(--gold-100);letter-spacing:0}
+.scene-gate .gate-dear > [lang="en"]{font-family:var(--f-gu);font-size:clamp(15px,4vw,19px);font-weight:600;line-height:1.45;color:var(--cream)}
+@media (max-width:767px) and (max-height:700px){
+  .scene-gate .gate-dear > [lang="gu"]{font-size:clamp(24px,6.8vw,30px)}
+  .scene-gate .gate-dear > [lang="en"]{font-size:14.5px}
+  .scene-gate.has-dear .gate-kicker{display:none}
+}
 .scene-gate .gate-title .foil{text-shadow:none}
 
 .scene-gate .gate-mono{position:absolute;display:flex;align-items:center;justify-content:center;gap:.22em;transform:translate(-50%,-50%);
@@ -897,6 +908,11 @@ html{font-synthesis-style:none}
 @media (prefers-reduced-motion:reduce){
   .scene-decree .decree-rays,.scene-decree .decree-tassel,.scene-decree .decree-pennant{animation:none}
 }
+/* phones (lighter): the ~975px masked, spinning ray disc becomes a still soft glow of the same average tone — no mask, no layer */
+@media (max-width:767px),(hover:none) and (pointer:coarse){
+  .scene-decree .decree-rays{animation:none;-webkit-mask-image:none;mask-image:none;
+    background:radial-gradient(closest-side,rgba(255,226,160,.05) 6%,rgba(255,226,160,.026) 34%,rgba(255,226,160,0) 72%)}
+}
 
 /* ==== src/scenes/royals/scene.css ==== */
 /* ===== scene: royals — the King & the Queen (throne room) ===== */
@@ -1252,6 +1268,12 @@ html{font-synthesis-style:none}
 html.reduce .scene-muhurat *,html.reduce .scene-muhurat *::before{animation:none !important}
 @media (prefers-reduced-motion:reduce){
   .scene-muhurat *,.scene-muhurat *::before{animation:none !important}
+}
+/* phones (lighter): no masked spinning layers — the faint ray glory becomes a still ring glow of the same tone, the light sweep rests */
+@media (max-width:767px),(hover:none) and (pointer:coarse){
+  .scene-muhurat .muhurat-glory-in{animation:none;-webkit-mask-image:none;mask-image:none;
+    background:radial-gradient(closest-side,rgba(255,231,160,0) 40%,rgba(255,231,160,.06) 50%,rgba(255,231,160,.027) 72%,rgba(255,231,160,0) 100%)}
+  .scene-muhurat .muhurat-sweep{display:none}
 }
 
 /* ==== src/scenes/procession/scene.css ==== */
@@ -1662,6 +1684,10 @@ html.reduce .scene-muhurat *,html.reduce .scene-muhurat *::before{animation:none
   .scene-sangeet *,.scene-sangeet *::before,.scene-sangeet *::after{animation:none !important}
   .scene-sangeet .sangeet-note{opacity:.75}
 }
+/* phones (lighter): the four 300×860 spotlights hold their pose (core already stills them after the reveal) — no big moving layers */
+@media (max-width:767px),(hover:none) and (pointer:coarse){
+  .scene-sangeet .sangeet-beam{animation:none}
+}
 
 /* ==== src/scenes/mangalik/scene.css ==== */
 /* ===================== mangalik — Day Two: six sacred rituals on a golden mauli thread (LIGHT scene) ===================== */
@@ -1815,6 +1841,15 @@ html.reduce .scene-muhurat *,html.reduce .scene-muhurat *::before{animation:none
   .scene-mangalik *,.scene-mangalik *::before,.scene-mangalik *::after{animation:none !important}
 }
 html.reduce .scene-mangalik *{animation:none !important}
+/* phones (lighter + a little shorter): the 585px background mandala rests (core stills it after the reveal anyway); slightly tighter rhythm along the thread */
+@media (max-width:767px),(hover:none) and (pointer:coarse){
+  .mangalik-mandala{animation:none}
+}
+@media (max-width:767px){
+  .mangalik-flow{gap:54px}
+  .mangalik-path{padding-top:58px}
+  .mangalik-end{padding-top:92px}
+}
 
 /* ==== src/scenes/wedding/scene.css ==== */
 /* ===================== scene: wedding — Day Three, Shubh Lagna ===================== */
@@ -1950,6 +1985,10 @@ html.reduce .scene-wedding .wedding-film{height:20vh;height:20svh}
 .scene-wedding .wedding-cap-gloss [lang="en"]{font-size:14.5px;font-style:italic}
 
 html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .scene-wedding *::after{animation:none !important}
+/* phones (lighter): the masked ray disc behind the fire stays still (same rays, no spinning mask layer) */
+@media (max-width:767px),(hover:none) and (pointer:coarse){
+  .scene-wedding .wedding-rays i{animation:none}
+}
 
 @keyframes wedding-sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 @keyframes wedding-walk{from{transform:translateY(0)}to{transform:translateY(-1.2%)}}
@@ -2053,7 +2092,7 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
 .scene-court .court-late .court-name > [lang="en"]{color:var(--cream-soft);font-size:16px}
 
 /* ---------- welcome arch (the hosts) ---------- */
-.scene-court .court-welcome{padding-top:clamp(36px,8vw,80px);padding-bottom:calc(var(--pad-y) + 20px)}
+.scene-court .court-welcome{padding-top:clamp(36px,8vw,80px);padding-bottom:clamp(20px,5vw,40px)}
 .scene-court .court-gate{position:relative;display:flex;flex-direction:column;align-items:center}
 .scene-court .court-gate-glow{position:absolute;left:50%;top:45%;width:min(140vw,1100px);height:120%;transform:translate(-50%,-50%);pointer-events:none;
   background:radial-gradient(closest-side,rgba(246,198,90,.16),transparent)}
@@ -2080,6 +2119,35 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
 .scene-court .court-kalash{position:absolute;bottom:-4px;width:clamp(56px,15vw,92px);z-index:2}
 .scene-court .court-kalash-l{left:-4%}
 .scene-court .court-kalash-r{right:-4%}
+
+/* ---------- ટહુકો: the little ones' note (a pinned paper chit, a parrot calling it out) ---------- */
+.scene-court .court-tahuko{padding-top:clamp(56px,12vw,88px);padding-bottom:calc(var(--pad-y) + 20px)}
+.scene-court .court-note{position:relative;max-width:430px;margin:0 auto;padding:42px clamp(22px,6.4vw,36px) 26px;color:var(--ink);cursor:pointer;rotate:-1.4deg;
+  border-radius:18px 22px 15px 24px/20px 15px 22px 17px;
+  background:radial-gradient(110% 70% at 18% 0%,#fffbf2,rgba(255,251,242,0) 62%),linear-gradient(172deg,#fdf6e7 0%,#f6ead0 62%,#ecdcb6 100%);
+  box-shadow:0 28px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(185,138,46,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+.scene-court .court-note::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(185,138,46,.55);border-radius:13px 17px 11px 19px/15px 11px 17px 13px;pointer-events:none}
+.scene-court .court-note-pin{position:absolute;left:-12px;top:-16px;width:44px;height:44px;aspect-ratio:1;rotate:-14deg;z-index:2}
+.scene-court .court-note-bird{position:absolute;right:30px;bottom:calc(100% - 36px);width:48px;aspect-ratio:70/116;overflow:visible;z-index:2;
+  transform-origin:50% 54%;animation:court-chirp 5.2s ease-in-out infinite}
+.scene-court .court-note-star{position:absolute;aspect-ratio:1;pointer-events:none;animation:court-twinkle 3.2s ease-in-out infinite}
+.scene-court .court-note-star-a{left:40px;top:-11px;width:20px}
+.scene-court .court-note-star-b{right:-9px;bottom:30px;width:24px;animation-delay:-1.6s}
+.scene-court .court-note-head{gap:.15em;margin-bottom:14px}
+.scene-court .court-note-head > [lang="gu"]{font-family:var(--f-script);font-size:clamp(29px,8vw,38px);font-weight:400;line-height:1.2;color:var(--maroon-600)}
+.scene-court .court-note-head > [lang="en"]{font-size:clamp(18px,4.8vw,21px);font-weight:700;line-height:1.4;color:var(--rose-deep)}
+.scene-court .court-note-hi{align-items:flex-start;text-align:left;gap:.05em;margin-bottom:10px}
+.scene-court .court-note-hi > [lang="gu"]{font-size:clamp(18px,4.8vw,20px);font-weight:700;line-height:1.35;color:var(--maroon-600);word-break:break-word;overflow-wrap:anywhere}
+.scene-court .court-note-hi > [lang="en"]{font-size:clamp(15.5px,4.1vw,17px);font-weight:600;line-height:1.5;color:var(--ink-soft);word-break:break-word;overflow-wrap:anywhere}
+.scene-court .court-note-text{align-items:flex-start;text-align:left;gap:.55em}
+.scene-court .court-note-text > [lang="gu"]{font-size:clamp(18.5px,4.9vw,21px);font-style:italic;font-weight:600;line-height:1.42;color:var(--ink)}
+.scene-court .court-note-text > [lang="en"]{font-size:clamp(16px,4.2vw,18px);font-weight:500;line-height:1.75;color:var(--ink-soft)}
+.scene-court .court-note-sign{align-items:flex-end;text-align:right;gap:.05em;margin-top:16px}
+.scene-court .court-note-sign > [lang="gu"]{font-size:clamp(16.5px,4.3vw,18.5px);font-style:italic;font-weight:700;line-height:1.35;color:var(--rose-deep)}
+.scene-court .court-note-sign > [lang="en"]{font-size:clamp(14.5px,3.8vw,16px);font-weight:600;line-height:1.6;color:var(--ink-soft)}
+.scene-court .court-note:focus-visible{outline:2px solid var(--gold-300);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.scene-court .court-note-bird,.scene-court .court-note-star{animation:none}}
+html.reduce .scene-court .court-note-bird,html.reduce .scene-court .court-note-star{animation:none}
 
 /* ---------- small phones ---------- */
 @media (max-height:760px){
@@ -2113,6 +2181,8 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
 @keyframes court-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 @keyframes court-breathe{from{opacity:.65;transform:scale(.88)}to{opacity:1;transform:scale(1.08)}}
 @keyframes court-glint{0%,62%{background-position:160% 0}100%{background-position:-60% 0}}
+@keyframes court-chirp{0%,64%,100%{rotate:0deg}70%{rotate:-9deg}76%{rotate:2deg}82%{rotate:-6deg}88%{rotate:0deg}}
+@keyframes court-twinkle{0%,100%{opacity:.35;scale:.72}50%{opacity:1;scale:1}}
 
 /* ==== src/scenes/finale/scene.css ==== */
 /* =====================================================================
@@ -2245,6 +2315,11 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
 .scene-finale .finale-title{gap:.15em;margin-top:clamp(4px,1svh,12px);max-width:34em}
 .scene-finale .finale-title > [lang="gu"]{font-size:clamp(17px,min(4.6vw,2.6svh),27px);font-weight:600;line-height:1.5;color:var(--cream)}
 .scene-finale .finale-title > [lang="en"]{font-size:clamp(16.5px,min(4.5vw,2.5svh),25px);font-style:italic;font-weight:500;line-height:1.3;color:var(--cream-soft)}
+/* named links only: "Mehta family, we can't wait to see you!" */
+.scene-finale .finale-guest{gap:.12em;margin:clamp(8px,1.6svh,18px) 0 0;width:100%;max-width:24em;text-wrap:balance;word-break:break-word;overflow-wrap:anywhere}
+.scene-finale .finale-guest[hidden]{display:none}
+.scene-finale .finale-guest > [lang="gu"]{font-family:var(--f-script);font-size:clamp(25px,min(6.8vw,3.7svh),40px);line-height:1.18;color:var(--gold-100);letter-spacing:0}
+.scene-finale .finale-guest > [lang="en"]{font-family:var(--f-gu);font-size:clamp(15px,min(4vw,2.2svh),20px);font-weight:600;line-height:1.5;color:var(--cream-soft)}
 
 /* ---------- the velvet plinth + medallion buttons ---------- */
 .scene-finale .finale-bottom{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
@@ -2311,8 +2386,8 @@ html.reduce .scene-wedding *,html.reduce .scene-wedding *::before,html.reduce .s
 #chrome .chrome-thread{transition:opacity .8s var(--ease-soft),translate .9s var(--ease-royal),visibility 0s linear 0s}
 #chrome.chrome-arrive .chrome-coin,#chrome.chrome-arrive .chrome-thread{transition-duration:1s,1.1s,0s,.35s;transition-delay:.7s,.7s,.7s,0s}
 /* coins step aside while the royal sheet is open */
-html.chrome-open #chrome .chrome-coin,html.chrome-open #chrome .chrome-invite{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
-html:not(.is-revealed) #chrome .chrome-coin,html:not(.is-revealed) #chrome .chrome-thread,html:not(.is-revealed) #chrome .chrome-invite{opacity:0;visibility:hidden;pointer-events:none;translate:0 16px;transition:none}
+html.chrome-open #chrome .chrome-coin,html.chrome-open #chrome .chrome-invite,html.chrome-open #chrome .chrome-guide{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+html:not(.is-revealed) #chrome .chrome-coin,html:not(.is-revealed) #chrome .chrome-thread,html:not(.is-revealed) #chrome .chrome-invite,html:not(.is-revealed) #chrome .chrome-guide{opacity:0;visibility:hidden;pointer-events:none;translate:0 16px;transition:none}
 html:not(.is-revealed) #chrome .chrome-thread{translate:0 -6px}
 
 /* =====================================================================
@@ -2419,6 +2494,19 @@ html:not(.is-revealed) #chrome .chrome-thread{translate:0 -6px}
 #chrome .chrome-invite-l{display:flex;flex-direction:column;line-height:1.25}
 #chrome .chrome-invite-l [lang="gu"]{font-size:13.5px;font-weight:700}
 #chrome .chrome-invite-l [lang="en"]{font-family:var(--f-caps);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-300)}
+
+/* "Dates, venues & maps" — a one-time hint beside the menu coin (tap it to open the sheet) */
+#chrome .chrome-guide{position:fixed;z-index:var(--z-chrome);left:calc(82px + env(safe-area-inset-left,0px));bottom:calc(23px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:9px;max-width:calc(100vw - 164px);padding:7px 15px 7px 12px;border-radius:999px;pointer-events:none;cursor:pointer;
+  background:rgba(28,5,9,.93);box-shadow:inset 0 0 0 1px rgba(226,189,99,.65),0 12px 26px -12px rgba(0,0,0,.85);color:var(--gold-100);
+  opacity:0;translate:-10px 0;transition:opacity .5s,translate .7s var(--ease-royal),visibility 0s linear .5s;visibility:hidden}
+#chrome .chrome-guide::before{content:"";position:absolute;left:-5px;top:50%;width:10px;height:10px;margin-top:-5px;rotate:45deg;background:rgb(28,5,9);
+  border-left:1px solid rgba(226,189,99,.65);border-bottom:1px solid rgba(226,189,99,.65)}
+#chrome .chrome-guide.is-on{opacity:1;translate:0 0;visibility:visible;pointer-events:auto;transition:opacity .5s,translate .7s var(--ease-royal),visibility 0s}
+#chrome .chrome-guide-ico{width:17px;color:var(--gold-200)}
+#chrome .chrome-guide-l{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+#chrome .chrome-guide-l [lang="gu"]{font-size:13.5px;font-weight:700}
+#chrome .chrome-guide-l [lang="en"]{font-size:12px;font-weight:600;color:var(--gold-300)}
 
 /* =====================================================================
    THE ROYAL SHEET
@@ -2559,6 +2647,40 @@ html.chrome-open,html.chrome-open body{overflow:hidden}
 #chrome .chrome-ev-star > [lang="gu"]{font-size:12.5px;font-weight:600;color:var(--gold-200);line-height:1.6}
 #chrome .chrome-ev-star > [lang="en"]{font-family:var(--f-caps);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-300)}
 #chrome .chrome-day-cal{display:flex;justify-content:center;margin-top:20px}
+
+/* invite someone by name */
+#chrome .chrome-sec-invite[hidden]{display:none}
+#chrome .chrome-sec-invite{display:flex;flex-direction:column;align-items:center;width:100%;max-width:540px;margin:clamp(40px,9vw,64px) auto 0;scroll-margin-top:14px}
+#chrome .chrome-inv-diya{width:38px;margin-bottom:6px;color:var(--gold-200)}
+#chrome .chrome-inv-card{position:relative;width:100%;padding:20px clamp(16px,4.6vw,28px) 22px;border-radius:16px;text-align:center;
+  background:linear-gradient(180deg,rgba(122,26,48,.36),rgba(28,5,9,.55));
+  box-shadow:inset 0 0 0 1px rgba(226,189,99,.55),inset 0 0 0 5px rgba(0,0,0,.16),inset 0 0 0 6px rgba(226,189,99,.16),0 24px 40px -30px #000}
+#chrome .chrome-inv-sub{margin:0 auto 18px;max-width:26em;gap:.35em}
+#chrome .chrome-inv-sub > [lang="gu"]{color:var(--cream)}
+#chrome .chrome-inv-sub > [lang="en"]{color:var(--cream-soft)}
+#chrome .chrome-inv-form{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0}
+#chrome .chrome-inv-label{gap:.1em}
+#chrome .chrome-inv-label > [lang="gu"]{font-family:var(--f-caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold-200);padding-left:.2em}
+#chrome .chrome-inv-label > [lang="en"]{font-size:13px;font-weight:600;color:var(--gold-300)}
+#chrome .chrome-inv-input{display:block;width:100%;min-height:54px;margin:0;padding:12px 20px;border:0;border-radius:999px;
+  font-family:var(--f-gu);font-size:18px;font-weight:600;line-height:1.3;color:var(--cream);text-align:center;
+  background:rgba(10,2,5,.6);box-shadow:inset 0 0 0 1px rgba(226,189,99,.62),inset 0 2px 10px rgba(0,0,0,.55);
+  -webkit-appearance:none;appearance:none;outline:none;caret-color:var(--gold-200);transition:box-shadow .3s}
+#chrome .chrome-inv-input::placeholder{color:rgba(246,231,200,.42);font-weight:500;font-size:16px}
+#chrome .chrome-inv-input:focus{box-shadow:inset 0 0 0 1.5px var(--gold-200),0 0 0 4px rgba(246,198,90,.2),inset 0 2px 10px rgba(0,0,0,.55)}
+#chrome .chrome-inv-peek{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 4px}
+#chrome .chrome-inv-peek-h > [lang="gu"],#chrome .chrome-inv-peek-h > [lang="en"]{font-size:12px;color:var(--gold-300);opacity:.9}
+#chrome .chrome-inv-dear{gap:.06em;width:100%;text-wrap:balance;word-break:break-word;overflow-wrap:anywhere}
+#chrome .chrome-inv-dear > [lang="gu"]{font-family:var(--f-script);font-size:clamp(27px,7.4vw,36px);line-height:1.2;color:var(--gold-100)}
+#chrome .chrome-inv-dear > [lang="en"]{font-size:15px;font-weight:600;line-height:1.45;color:var(--cream)}
+#chrome .chrome-inv-btns{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:4px}
+#chrome .chrome-inv-btns .btn{width:100%;text-decoration:none}
+#chrome .chrome-inv-btns .btn[hidden]{display:none}
+@media (min-width:560px){
+  #chrome .chrome-inv-btns{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  #chrome .chrome-inv-btns .btn{width:auto;flex:1 1 40%}
+  #chrome .chrome-inv-btns .chrome-inv-wa{flex-basis:100%}
+}
 
 /* footer actions */
 #chrome .chrome-foot{margin-top:clamp(34px,8vw,56px);display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -3294,6 +3416,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 
   <div class="gate-ui">
     <header class="gate-head">
+      <p class="bi gate-dear" hidden></p>
       <p class="bi bi-eyebrow gate-kicker" data-t="ui.gate.kicker"></p>
       <h2 id="gate-title" class="bi bi-title gate-title"><span class="foil" data-t-gu="ui.gate.title"></span><span data-t-en="ui.gate.title"></span></h2>
     </header>
@@ -5519,6 +5642,19 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       </div>
     </div>
   </div>
+
+  <!-- the "tahuko": as on every Gujarati kankotri, the little ones of the family add their own note -->
+  <div class="scene-in court-tahuko">
+    <div class="court-note" data-rv="up" data-rv-start="top 92%">
+      <svg class="k court-note-pin" aria-hidden="true" focusable="false"><use href="#k-marigold"/></svg>
+      <svg class="court-note-bird" viewBox="-33 -63 70 116" aria-hidden="true" focusable="false"><use href="#court-parrot" transform="scale(-1,1)"/></svg>
+      <svg class="k court-note-star court-note-star-a" aria-hidden="true" focusable="false"><use href="#k-star"/></svg>
+      <svg class="k court-note-star court-note-star-b" aria-hidden="true" focusable="false"><use href="#k-star"/></svg>
+      <h3 class="bi court-note-head" data-t="ui.court.tahukoHead"></h3>
+      <p class="bi court-note-text" data-t="ui.court.tahuko"></p>
+      <p class="bi court-note-sign" data-t="ui.court.tahukoSign"></p>
+    </div>
+  </div>
 </section>
 
 <section id="finale" class="scene scene-finale" data-scene="finale" data-edge="scallop">
@@ -5599,6 +5735,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
             <p class="bi finale-date" data-t="ui.finale.date"></p>
             <svg class="k finale-div"><use href="#k-divider"/></svg>
             <p class="bi finale-title" data-t="ui.finale.title"></p>
+            <p class="bi finale-guest" hidden></p>
           </div>
 
           <div class="finale-bottom">
@@ -5705,6 +5842,11 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     <svg class="k chrome-invite-ico"><use href="#k-ico-music"/></svg>
     <span class="chrome-invite-l" data-t="ui.chrome.playMusic"></span>
   </div>
+  <!-- one-time hint by the menu coin: where the dates, venues & maps live -->
+  <div class="chrome-guide" aria-hidden="true">
+    <svg class="k chrome-guide-ico"><use href="#k-ico-map"/></svg>
+    <span class="chrome-guide-l" data-t="ui.chrome.guide"></span>
+  </div>
 
   <!-- ===== the royal sheet ===== -->
   <div id="chrome-sheet" class="chrome-sheet" role="dialog" aria-modal="true" aria-labelledby="chrome-sheet-title" hidden>
@@ -5742,6 +5884,28 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
               <div class="chrome-days"></div>
             </section>
           </div>
+
+          <!-- invite someone by name: their link opens with "Dear <name>," (…/#invite opens the sheet right here) -->
+          <section id="chrome-inv" class="chrome-sec chrome-sec-invite" aria-labelledby="chrome-inv-h">
+            <svg class="k chrome-inv-diya"><use href="#k-diya"/></svg>
+            <h3 id="chrome-inv-h" class="bi bi-h3 chrome-sec-h"><span class="foil" data-t-gu="ui.chrome.invH"></span><span data-t-en="ui.chrome.invH"></span></h3>
+            <div class="chrome-inv-card">
+              <p class="bi bi-small chrome-inv-sub" data-t="ui.chrome.invSub"></p>
+              <form class="chrome-inv-form" action="#" autocomplete="off" novalidate>
+                <label class="bi chrome-inv-label" for="chrome-inv-name" data-t="ui.chrome.invName"></label>
+                <input id="chrome-inv-name" class="chrome-inv-input" type="text" name="guest" maxlength="48" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send">
+                <div class="chrome-inv-peek" aria-hidden="true">
+                  <span class="bi bi-row chrome-inv-peek-h" data-t="ui.chrome.invPeek"></span>
+                  <span class="bi chrome-inv-dear"></span>
+                </div>
+                <div class="chrome-inv-btns">
+                  <a class="btn btn-gold chrome-inv-wa" target="_blank" rel="noopener"><svg class="k" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.3.8-.3 1 .1l1 1.9c.1.3.1.6-.1.8l-.7.8c.6 1.3 1.6 2.3 2.9 2.9l.8-.7c.2-.2.5-.2.8-.1l1.9 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.5.7-2.3.3a10.2 10.2 0 0 1-5.1-5.1c-.4-.8-.3-1.7.3-2.3z" fill="currentColor"/></svg><span class="btn-l" data-t="ui.chrome.invWa"></span></a>
+                  <button type="button" class="btn btn-ghost chrome-inv-copy"><svg class="k" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1.2 1.2M13.8 10.2a4 4 0 0 0-5.7 0L5 13.3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="btn-l" data-t="ui.chrome.invCopy"></span></button>
+                  <button type="button" class="btn btn-ghost chrome-inv-more" hidden><svg class="k"><use href="#k-ico-share"/></svg><span class="btn-l" data-t="ui.chrome.invMore"></span></button>
+                </div>
+              </form>
+            </div>
+          </section>
 
           <footer class="chrome-foot">
             <svg class="k chrome-foot-div"><use href="#k-divider"/></svg>
@@ -5830,15 +5994,15 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('સંગીત અને નૃત્યની સાંજ', 'An evening of music & dance'),
       time: B('સાંજે ૭:૦૦ કલાકે', '7:00 pm'),
       start: '2027-01-26T19:00:00+05:30', hours: 4,
-      desc: B('સૂર, તાલ અને નૃત્યથી સજેલી એક યાદગાર સાંજ — બંને પરિવારો સાથે.', 'A memorable evening of music, rhythm and dance with both families.')
+      desc: B('બંને પરિવારો સાથે સૂર, તાલ અને નૃત્યની આનંદભરી સાંજ — આપ જરૂર જોડાજો!', 'A joyful evening of music and dance with both our families — do join us!')
     },
     ganesh: {
       id: 'ganesh', day: 'mangalik', venue: 'home',
       name: B('ગણેશ સ્થાપન', 'Ganesh Sthapan'),
-      gloss: B('શ્રી ગણેશજીનું સ્થાપન', 'Invoking Lord Ganesh'),
+      gloss: B('શ્રી ગણેશજીનું સ્થાપન', 'Welcoming Lord Ganesh'),
       time: B('સવારે ૮:૦૦ કલાકે', '8:00 am'),
       start: '2027-01-27T08:00:00+05:30', hours: 1,
-      desc: B('વિઘ્નહર્તા શ્રી ગણેશજીના સ્થાપનથી મંગલ પ્રસંગોનો શુભારંભ.', 'Every auspicious beginning starts by invoking Lord Ganesh, the remover of obstacles.')
+      desc: B('વિઘ્નહર્તા શ્રી ગણેશજીના આશીર્વાદ સાથે અમારા મંગલ પ્રસંગોની શુભ શરૂઆત.', 'We begin, as every good thing should, with Lord Ganesh’s blessings.')
     },
     mandap: {
       id: 'mandap', day: 'mangalik', venue: 'home',
@@ -5846,7 +6010,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('લગ્નમંડપનું રોપણ', 'Raising the wedding canopy'),
       time: B('સવારે ૯:૦૦ કલાકે', '9:00 am'),
       start: '2027-01-27T09:00:00+05:30', hours: 1,
-      desc: B('શુભ મુહૂર્તે લગ્નમંડપનું રોપણ અને પૂજન.', 'The wedding canopy is ceremonially raised and blessed at the auspicious hour.')
+      desc: B('શુભ મુહૂર્તે સૌ સાથે મળીને લગ્નમંડપનું રોપણ અને પૂજન કરીશું.', 'At the auspicious hour, we raise and bless the wedding canopy together.')
     },
     grahshanti: {
       id: 'grahshanti', day: 'mangalik', venue: 'exuberance',
@@ -5854,7 +6018,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('નવગ્રહ શાંતિ-પૂજા', 'Prayers for planetary peace'),
       time: B('સવારે ૧૦:૩૦ કલાકે', '10:30 am'),
       start: '2027-01-27T10:30:00+05:30', hours: 1.5,
-      desc: B('નવદંપતીના સુખી દાંપત્ય માટે નવગ્રહની શાંતિ-પૂજા.', 'Prayers to the nine planets for harmony in the couple’s new life.')
+      desc: B('નવદંપતીના સુખી અને શાંતિભર્યા દાંપત્ય માટે નવગ્રહ શાંતિ-પૂજા.', 'Prayers to the nine planets for the couple’s happy, peaceful life together.')
     },
     mameru: {
       id: 'mameru', day: 'mangalik', venue: 'exuberance',
@@ -5862,7 +6026,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('મોસાળનું મામેરું', 'Gifts from the maternal family'),
       time: B('બપોરે ૧૨:૦૦ કલાકે', '12:00 noon'),
       start: '2027-01-27T12:00:00+05:30', hours: 0.5,
-      desc: B('મોસાળ પક્ષ તરફથી સ્નેહ અને આશીર્વાદ સાથે મામેરું.', 'The maternal uncle’s family arrives bearing gifts and blessings.')
+      desc: B('મોસાળ પક્ષ સ્નેહ, ભેટ અને આશીર્વાદ સાથે મામેરું લઈને પધારે છે.', 'The groom’s maternal family arrives with gifts, love and blessings.')
     },
     pithi: {
       id: 'pithi', day: 'mangalik', venue: 'exuberance',
@@ -5870,15 +6034,15 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('હળદરની વિધિ', 'The turmeric ceremony'),
       time: B('બપોરે ૧૨:૩૦ કલાકે', '12:30 pm'),
       start: '2027-01-27T12:30:00+05:30', hours: 0.5,
-      desc: B('ગીતો અને હર્ષોલ્લાસ વચ્ચે વરરાજાને પીઠી ચોળવાની વિધિ.', 'Turmeric is lovingly applied to the groom, amid songs and laughter.')
+      desc: B('લગ્નગીતો અને હસી-ખુશી વચ્ચે વરરાજાને પીઠી ચોળીશું.', 'With songs and laughter, we lovingly apply turmeric to the groom.')
     },
     lunch: {
       id: 'lunch', day: 'mangalik', venue: 'exuberance',
       name: B('સ્વરુચિ ભોજન', 'Swaruchi Bhojan'),
-      gloss: B('પ્રીતિભોજન', 'Celebratory lunch'),
+      gloss: B('પ્રીતિભોજન', 'Lunch with loved ones'),
       time: B('બપોરે ૧:૦૦ કલાકે', '1:00 pm'),
       start: '2027-01-27T13:00:00+05:30', hours: 1.5,
-      desc: B('સ્નેહીજનો સાથે પ્રીતિભોજન.', 'A celebratory lunch with family and friends.')
+      desc: B('સ્નેહીજનો સાથે પ્રીતિભોજન — જમીને જ જજો!', 'Please stay and share lunch with family and friends.')
     },
     jaan: {
       id: 'jaan', day: 'wedding', venue: 'pacific',
@@ -5886,7 +6050,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('વરરાજાની જાનનું પ્રસ્થાન', 'The groom’s procession departs'),
       time: B('બપોરે ૨:૦૦ કલાકે', '2:00 pm'),
       start: '2027-01-28T14:00:00+05:30', hours: 2,
-      desc: B('ઢોલ-શરણાઈના સૂરે વરરાજાની જાનનું ધામધૂમથી પ્રસ્થાન.', 'The groom’s procession sets out to the beat of dhol and shehnai.')
+      desc: B('ઢોલ-શરણાઈના સૂરે ધામધૂમથી જાન પ્રસ્થાન — આપ પણ જાનૈયા બનીને જોડાજો!', 'Join the groom’s procession as it sets out to the beat of dhol and shehnai!')
     },
     hastmelap: {
       id: 'hastmelap', day: 'wedding', venue: 'pacific', star: true,
@@ -5894,7 +6058,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('પવિત્ર લગ્નવિધિ', 'The sacred wedding ceremony'),
       time: B('સાંજે ૬:૧૫ કલાકે', '6:15 pm'),
       start: '2027-01-28T18:15:00+05:30', hours: 0.75,
-      desc: B('અગ્નિની સાક્ષીએ બે હાથ અને બે હૈયાંનું પવિત્ર મિલન.', 'Before the sacred fire, two hands — and two hearts — are joined forever.')
+      desc: B('અગ્નિની સાક્ષીએ બે હાથ અને બે હૈયાંનું પવિત્ર મિલન — આશીર્વાદ આપવા પધારજો.', 'Before the sacred fire, two hands and two hearts become one — come bless them.')
     },
     dinner: {
       id: 'dinner', day: 'wedding', venue: 'pacific',
@@ -5902,7 +6066,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       gloss: B('લગ્નનું પ્રીતિભોજન', 'The wedding feast'),
       time: B('રાત્રે ૭:૦૦ કલાકે', '7:00 pm'),
       start: '2027-01-28T19:00:00+05:30', hours: 3,
-      desc: B('નવદંપતીને આશીર્વાદ આપી સ્નેહભોજનનો આનંદ માણો.', 'Bless the newly-weds and join us for the wedding feast.')
+      desc: B('નવદંપતીને આશીર્વાદ આપી, અમારી સાથે સ્નેહભોજનનો આનંદ માણજો.', 'Bless the newly-weds, then stay and celebrate with us over dinner.')
     }
   };
 
@@ -5913,15 +6077,15 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       date: { iso: '2027-01-26', d: B('૨૬', '26'), month: B('જાન્યુઆરી', 'January'), year: B('૨૦૨૭', '2027'), weekday: B('મંગળવાર', 'Tuesday'), full: B('મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭', 'Tuesday, 26 January 2027'), short: B('૨૬ જાન્યુ.', '26 Jan') },
       title: B('સંગીત સંધ્યા', 'Sangeet Sandhya'),
       tagline: B('સૂર અને તાલની સાંજ', 'A Night of Music & Dance'),
-      invite: B('ચિ. દેવાંગ સંગ ચિ. ધ્રુવીના શુભ લગ્ન પ્રસંગ નિમિત્તે યોજેલ સંગીત સંધ્યામાં પધારવા ભાવભર્યું આમંત્રણ છે.', 'You are warmly invited to the Sangeet Sandhya, a musical evening celebrating the wedding of Chi. Devang and Chi. Dhroovi.'),
+      invite: B('ચિ. દેવાંગ સંગ ચિ. ધ્રુવીના શુભ લગ્ન નિમિત્તે યોજેલ સંગીત સંધ્યામાં આપને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે.', 'Join us for an evening of music and dance as we celebrate Devang and Dhroovi’s wedding!'),
       groups: [{ venue: 'sakamba', events: ['sangeet'] }]
     },
     {
       id: 'mangalik', n: 2, ord: B('દ્વિતીય દિવસ', 'Day Two'),
       date: { iso: '2027-01-27', d: B('૨૭', '27'), month: B('જાન્યુઆરી', 'January'), year: B('૨૦૨૭', '2027'), weekday: B('બુધવાર', 'Wednesday'), full: B('બુધવાર, ૨૭ જાન્યુઆરી ૨૦૨૭', 'Wednesday, 27 January 2027'), short: B('૨૭ જાન્યુ.', '27 Jan') },
       title: B('માંગલિક પ્રસંગો', 'Mangalik Prasango'),
-      tagline: B('મંગલ વિધિઓનો પાવન દિવસ', 'A Day of Sacred Rituals'),
-      invite: B('ચિ. દેવાંગના શુભ લગ્ન પ્રસંગે યોજેલ માંગલિક પ્રસંગોમાં પધારશોજી.', 'Please grace the auspicious ceremonies held to celebrate the wedding of Chi. Devang.'),
+      tagline: B('મંગલ વિધિઓનો પાવન દિવસ', 'A Day of Blessings & Rituals'),
+      invite: B('ચિ. દેવાંગના શુભ લગ્ન નિમિત્તે યોજેલ માંગલિક પ્રસંગોમાં આપ સહપરિવાર પધારશોજી.', 'Spend the day with us as Devang’s wedding rituals begin, with prayers and blessings.'),
       groups: [
         { venue: 'home', events: ['ganesh', 'mandap'] },
         { venue: 'exuberance', events: ['grahshanti', 'mameru', 'pithi', 'lunch'] }
@@ -5931,8 +6095,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       id: 'wedding', n: 3, ord: B('તૃતીય દિવસ', 'Day Three'),
       date: { iso: '2027-01-28', d: B('૨૮', '28'), month: B('જાન્યુઆરી', 'January'), year: B('૨૦૨૭', '2027'), weekday: B('ગુરુવાર', 'Thursday'), full: B('ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'Thursday, 28 January 2027'), short: B('૨૮ જાન્યુ.', '28 Jan') },
       title: B('શુભ લગ્ન', 'Shubh Lagna'),
-      tagline: B('શુભ લગ્નોત્સવ', 'The Wedding Ceremony'),
-      invite: B('આ શુભ પ્રસંગે નવદંપતીને આશીર્વાદ આપવા પધારશોજી.', 'We request the honour of your presence to bless the newly-weds.'),
+      tagline: B('શુભ લગ્નોત્સવ', 'The Wedding Day'),
+      invite: B('નવદંપતીને આશીર્વાદ આપવા સહપરિવાર પધારી અમારો ઉમંગ વધારશોજી.', 'Please come and bless the newly-weds — your blessings mean the world to us.'),
       groups: [{ venue: 'pacific', events: ['jaan', 'hastmelap', 'dinner'] }]
     }
   ];
@@ -5965,15 +6129,15 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       { kind: 'grace', gu: 'શ્રીનાથજી બાવાની અસીમ કૃપાથી', en: 'By the boundless grace of Shrinathji Bava' },
       { kind: 'parents', gu: 'અ.સૌ. હેમાક્ષીબેન તથા શ્રી સમીરભાઈ શાહના સુપુત્ર', en: 'the son of A.Sau. Hemakshiben & Shri Samirbhai Shah' },
       { kind: 'name', who: 'groom', gu: 'ચિ. દેવાંગ', en: 'Chi. Devang' },
-      { kind: 'joiner', gu: 'ના શુભલગ્ન', en: 'is to be wed to' },
+      { kind: 'joiner', gu: 'ના શુભલગ્ન', en: 'will marry' },
       { kind: 'name', who: 'bride', gu: 'ચિ. ધ્રુવી', en: 'Chi. Dhroovi' },
       { kind: 'parents', gu: 'અ.સૌ. મેઘનાબેન તથા શ્રી ચેતનભાઈ શાહની સુપુત્રી સાથે', en: 'the daughter of A.Sau. Meghnaben & Shri Chetanbhai Shah' },
       { kind: 'date', gu: 'સંવત ૨૦૮૩ ના પોષ વદ ૭ ને તા. ૨૮-૦૧-૨૦૨૭ ગુરુવારના શુભ દિને નિરધાર્યા છે.', en: 'on Thursday, 28 January 2027 — Samvat 2083, Posh Vad 7.' },
-      { kind: 'request', gu: 'આ શુભ પ્રસંગે નવદંપતીને આશીર્વાદ આપવા પધારશોજી.', en: 'We request the honour of your presence to bless the newly-weds.' }
+      { kind: 'request', gu: 'આ શુભ પ્રસંગે આપ સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપશોજી.', en: 'Do come with your family to bless the couple and share in our joy.' }
     ],
     full: B(
-      'શ્રીનાથજી બાવાની અસીમ કૃપાથી અ.સૌ. હેમાક્ષીબેન તથા શ્રી સમીરભાઈ શાહના સુપુત્ર ચિ. દેવાંગના શુભલગ્ન ચિ. ધ્રુવી, અ.સૌ. મેઘનાબેન તથા શ્રી ચેતનભાઈ શાહની સુપુત્રી સાથે સંવત ૨૦૮૩ ના પોષ વદ ૭ ને તા. ૨૮-૦૧-૨૦૨૭ ગુરુવારના શુભ દિને નિરધાર્યા છે. આ શુભ પ્રસંગે નવદંપતીને આશીર્વાદ આપવા પધારશોજી.',
-      'By the boundless grace of Shrinathji Bava, the wedding of Chi. Devang, son of A.Sau. Hemakshiben & Shri Samirbhai Shah, with Chi. Dhroovi, daughter of A.Sau. Meghnaben & Shri Chetanbhai Shah, has been set for Thursday, 28 January 2027 (Samvat 2083, Posh Vad 7). We request the honour of your presence to bless the newly-weds.'
+      'શ્રીનાથજી બાવાની અસીમ કૃપાથી અ.સૌ. હેમાક્ષીબેન તથા શ્રી સમીરભાઈ શાહના સુપુત્ર ચિ. દેવાંગના શુભલગ્ન ચિ. ધ્રુવી, અ.સૌ. મેઘનાબેન તથા શ્રી ચેતનભાઈ શાહની સુપુત્રી સાથે સંવત ૨૦૮૩ ના પોષ વદ ૭ ને તા. ૨૮-૦૧-૨૦૨૭ ગુરુવારના શુભ દિને નિરધાર્યા છે. આ શુભ પ્રસંગે આપ સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપશોજી.',
+      'By the boundless grace of Shrinathji Bava, Chi. Devang, son of A.Sau. Hemakshiben & Shri Samirbhai Shah, will marry Chi. Dhroovi, daughter of A.Sau. Meghnaben & Shri Chetanbhai Shah, on Thursday, 28 January 2027 (Samvat 2083, Posh Vad 7). Do come with your family to bless the couple and share in our joy.'
     )
   };
 
@@ -5990,7 +6154,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       ]
     },
     hosts: {
-      label: B('સ્વાગતોત્સુક', 'Eager to welcome you'),
+      label: B('સ્વાગતોત્સુક', 'Can’t wait to welcome you'),
       people: [
         { gu: 'અ.સૌ. હેમાક્ષીબેન સમીરભાઈ શાહ', en: 'A.Sau. Hemakshiben Samirbhai Shah' },
         { gu: 'શ્રી સમીરભાઈ ગોવિંદભાઈ શાહ', en: 'Shri Samirbhai Govindbhai Shah' }
@@ -6001,17 +6165,17 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   /* ---------------- interface copy ---------------- */
   var ui = {
     gate: {
-      kicker: B('શાહ પરિવાર તરફથી', 'From the Shah Family'),
-      title: B('લગ્ન આમંત્રણ', 'A Wedding Invitation'),
-      cta: B('મહોર ખોલીને પધારો', 'Break the seal to enter'),
-      loading: B('મહેલ સજી રહ્યો છે…', 'The palace is being adorned…')
+      kicker: B('સ્નેહ સહિત, શાહ પરિવાર તરફથી', 'With love, from the Shah family'),
+      title: B('આપને ભાવભર્યું આમંત્રણ', 'You’re Invited'),
+      cta: B('મહોર સ્પર્શ કરી પધારો', 'Tap the seal and come on in'),
+      loading: B('આપના સ્વાગતની તૈયારી ચાલે છે…', 'Getting everything ready for you…')
     },
     hero: {
       title: B('શુભ વિવાહ', 'The Wedding Celebration'),
-      sub: B('શાહ પરિવારનો શુભ પ્રસંગ', 'A joyous occasion for the Shah family'),
+      sub: B('શાહ પરિવારના આનંદમાં આપ પણ જોડાજો', 'Come share a joyful day with the Shah family'),
       date: B('ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'Thursday, 28 January 2027'),
       city: B('અમદાવાદ', 'Ahmedabad'),
-      scroll: B('ઉત્સવમાં પધારો', 'Scroll to enter the celebration')
+      scroll: B('ધીમે ધીમે ઉત્સવમાં પધારો', 'Scroll gently to join the celebration')
     },
     darshan: {
       eyebrow: B('મંગલ દર્શન', 'Auspicious Darshan'),
@@ -6019,8 +6183,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       hint: B('ઘંટ વગાડો', 'Ring the bell')
     },
     decree: {
-      eyebrow: B('શુભ સંદેશ', 'The Joyful News'),
-      title: B('॥ શુભ લગ્ન ॥', 'The Auspicious Wedding')
+      eyebrow: B('શુભ સંદેશ', 'Our Happy News'),
+      title: B('॥ શુભ લગ્ન ॥', 'A Blessed Wedding')
     },
     royals: {
       eyebrow: B('અમારા વર અને કન્યા', 'Meet the Couple'),
@@ -6041,7 +6205,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     fest: {
       eyebrow: B('લગ્નોત્સવ', 'The Festivities'),
       title: B('ઉત્સવના ત્રણ દિવસ', 'Three Days of Celebration'),
-      sub: B('દરેક પ્રસંગે આપની હાજરી અમારું સૌભાગ્ય', 'Your presence at every occasion will be our honour')
+      sub: B('દરેક પ્રસંગે આપ સાથે હશો તો અમારો આનંદ બમણો થશે', 'We’d love to have you with us for every moment')
     },
     route: {
       eyebrow: B('શુભ સ્થળ', 'The Venues'),
@@ -6053,8 +6217,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       title: B('સ્નેહ સાથે', 'With Love')
     },
     finale: {
-      eyebrow: B('આપની પ્રતીક્ષામાં', 'Awaiting your presence'),
-      title: B('આપની ઉપસ્થિતિ એ જ અમારો ઉત્સવ', 'Your presence is our celebration'),
+      eyebrow: B('આપની રાહ જોઈશું', 'We’re waiting for you'),
+      title: B('આપના વિના અમારો ઉત્સવ અધૂરો છે', 'It won’t be the same without you'),
       sign: B('દેવાંગ અને ધ્રુવી', 'Devang & Dhroovi'),
       date: B('૨૮ · ૦૧ · ૨૦૨૭', '28 · 01 · 2027')
     }
@@ -6066,7 +6230,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     cal: B('કેલેન્ડરમાં ઉમેરો', 'Add to calendar'),
     calAll: B('બધા પ્રસંગો કેલેન્ડરમાં ઉમેરો', 'Add all events to calendar'),
     share: B('આમંત્રણ મોકલો', 'Share the invitation'),
-    replay: B('ફરીથી નિહાળો', 'Replay the opening'),
+    replay: B('ફરીથી નિહાળો', 'Watch it again'),
     glance: B('પ્રસંગોની યાદી', 'Events at a glance'),
     chapters: B('અનુક્રમણિકા', 'Chapters'),
     music: B('સંગીત', 'Music'),
@@ -6088,7 +6252,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   var chapters = [
     { id: 'hero', t: B('શુભ વિવાહ', 'The Wedding Celebration') },
     { id: 'darshan', t: B('મંગલ દર્શન', 'Darshan') },
-    { id: 'decree', t: B('શુભ સંદેશ', 'The Joyful News') },
+    { id: 'decree', t: B('શુભ સંદેશ', 'Our Happy News') },
     { id: 'royals', t: B('વરરાજા અને કન્યા', 'The Groom & The Bride') },
     { id: 'muhurat', t: B('શુભ મુહૂર્ત', 'The Auspicious Hour') },
     { id: 'procession', t: B('લગ્નોત્સવ', 'The Festivities') },
@@ -6096,7 +6260,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     { id: 'mangalik', t: B('માંગલિક પ્રસંગો', 'Mangalik Prasango'), date: B('૨૭ જાન્યુ.', '27 Jan') },
     { id: 'wedding', t: B('શુભ લગ્ન', 'Shubh Lagna'), date: B('૨૮ જાન્યુ.', '28 Jan') },
     { id: 'court', t: B('શાહ પરિવાર', 'The Shah Family') },
-    { id: 'finale', t: B('આપની પ્રતીક્ષામાં', 'Awaiting You') }
+    { id: 'finale', t: B('આપની રાહ જોઈશું', 'See You There') }
   ];
 
   R.data = leadEnglish({
@@ -6106,7 +6270,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       preferLocal: false
     },
     wedding: { iso: '2027-01-28T18:15:00+05:30' },
-    share: B('ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્નનું આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭', 'You are invited to the wedding of Devang & Dhroovi · Thursday, 28 January 2027'),
+    share: B('ચિ. દેવાંગ અને ચિ. ધ્રુવીના શુભ લગ્ન પ્રસંગે આપને સહપરિવાર ભાવભર્યું આમંત્રણ · ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · આપની રાહ જોઈશું', 'You’re invited! Devang & Dhroovi are getting married on Thursday, 28 January 2027, and we’d love for you to be there.'),
     couple: couple,
     decree: decree,
     days: days,
@@ -6183,6 +6347,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     const v = R.data.venues[venueId];
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v ? v.q : venueId);
   };
+  /* WhatsApp "send this text" link (a link the family taps; nothing is loaded) */
+  R.waUrl = function (text) { return 'https://wa.me/?text=' + encodeURIComponent(String(text || '')); };
   R.clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   R.lerp = function (a, b, t) { return a + (b - a) * t; };
   R.map = function (v, a, b, c, d) { return c + (d - c) * R.clamp((v - a) / (b - a), 0, 1); };
@@ -6192,6 +6358,19 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     return function () { t += 0x6D2B79F5; let x = Math.imul(t ^ (t >>> 15), 1 | t); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   };
   R.isMobile = function () { return W.matchMedia('(max-width: 767px)').matches; };
+  /* personal invitations: a link ending in #to=Mehta%20family (or ?to=…) greets that guest by name.
+     Plain text only: always insert it with textContent or R.esc, never as HTML. '' when there is no name. */
+  R.guest = (function () {
+    let n = '';
+    try { n = new URLSearchParams(location.hash.replace(/^#/, '')).get('to') || qs.get('to') || ''; } catch (e) {}
+    return String(n).replace(/[\u0000-\u001f\u007f<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48);
+  })();
+  /* the link to send one guest: this page's address (no query, no hash) + #to=<name> */
+  R.inviteUrl = function (name) {
+    const base = location.href.split('#')[0].split('?')[0];
+    name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+    return name ? base + '#to=' + encodeURIComponent(name) : base;
+  };
   R.wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   R.el = function (tag, attrs, inner) {
     const e = D.createElement(tag);
@@ -7967,6 +8146,11 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     return pts.map(function (p) { return '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + r + '" fill="' + fill + '"' + (op ? ' opacity="' + op + '"' : '') + '/>'; }).join('');
   }
 
+  /* personal greeting for a named link; {name} is filled in as plain text */
+  Royal.copy('gate', {
+    dear: { gu: 'પ્રિય {name},', en: 'Dear {name},' }
+  });
+
   Royal.scene('gate', {
     init: function (root, ctx) {
       var R = window.Royal, gsap = ctx.gsap, W = window;
@@ -7979,6 +8163,28 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       var loading = q('.gate-loading'), cta = q('.gate-cta');
       var lampsBox = q('.gate-lamps'), toranBox = q('.gate-toran'), elesBox = q('.gate-eles');
       var G = null, ready = false, opened = false, entrance = null, dust = null;
+
+      /* ------------------------------------------------------------------ a personal greeting (…/#to=Mehta%20family)
+         "Dear Mehta family," is the first line the guest reads. Plain text only (textContent), never HTML. */
+      var dear = q('.gate-dear');
+      if (dear && R.guest) {
+        var dp = R.data.ui.gate.dear;   /* runtime pair: lead slot (gu) = English, second slot (en) = Gujarati */
+        dear.textContent = '';
+        [['gu', dp.gu], ['en', dp.en]].forEach(function (p) {
+          var s = document.createElement('span');
+          s.setAttribute('lang', p[0]);
+          s.textContent = String(p[1]).split('{name}').join(R.guest);
+          dear.appendChild(s);
+        });
+        dear.hidden = false;
+        root.classList.add('has-dear');
+      } else if (dear) dear.remove();
+      /* room the greeting needs above the kicker (measured, so long or Gujarati names that wrap still fit) */
+      function dearSpace() {
+        if (!dear || !dear.isConnected || dear.hidden) return 0;
+        var k = q('.gate-kicker');   /* short phones hide the kicker under a greeting: its room goes to the greeting */
+        return dear.offsetHeight + 10 - (k && !k.offsetHeight ? 46 : 0);
+      }
 
       /* ---- monogram from the couple's first letters (data, never typed) ---- */
       var gEn = String(ctx.get('couple.groom.name.gu') || ''), bEn = String(ctx.get('couple.bride.name.gu') || '');   /* lead slot = English */
@@ -8014,6 +8220,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
           g.k = 0.32; g.foils = 6;
           g.seal = 134;
         }
+        g.headNeed += dearSpace();
         /* medallion top = alfTop + mR + lift - 1.35t - 4 - 1.8mR - 6  →  solve alfTop so the head block fits above it */
         g.alfTop = Math.max(H * (desk ? 0.3 : 0.285), g.headTop + g.headNeed + 8 - g.mR - g.lift + 1.35 * g.t + 10 + 1.8 * g.mR);
         g.ay = g.alfTop + g.mR + g.lift;
@@ -8021,6 +8228,10 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         g.xc = Wd / 2; g.w = g.x1 - g.x0;
         g.sy = g.ay + g.w * g.k;
         g.sealY = Math.round(g.ay + (H - g.ay) * (desk ? 0.4 : 0.46));
+        /* short screens: keep the seal, its call and the couple's names above the bottom edge */
+        root.style.setProperty('--gate-seal', g.seal + 'px');   /* measure the lower block at its real seal size */
+        var lowH = lower ? lower.offsetHeight : 0;
+        if (lowH) g.sealY = Math.max(Math.round(g.ay + g.seal * 0.75), Math.min(g.sealY, Math.round(H - lowH + g.seal / 2 - 10)));
         g.rib = desk ? 34 : 28;
         g.outerAy = g.ay - g.t * 1.35;
         return g;
@@ -8266,6 +8477,9 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       }
       layout();
       R.onResize(function () { if (!opened) { layout(); } }, 200);
+      /* the greeting's script font may arrive late: re-fit once if its height changed */
+      var dearH = dearSpace();
+      ctx.on('ready', function () { if (!opened && dearH && dearSpace() !== dearH) { dearH = dearSpace(); layout(); } });
 
       /* ------------------------------------------------------------------ dust */
       dust = ctx.fx.layer(q('.gate-dust'), 'dust', { density: ctx.isMobile() ? 0.8 : 1.1 });
@@ -8275,6 +8489,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       var words = [];
       var foilT = q('.gate-title .foil');
       qa('.gate-title > [lang="en"], .gate-kicker > span').forEach(function (el) { words = words.concat(R.splitWords(el)); });
+      var dearWords = [];
+      qa('.gate-dear > span').forEach(function (el) { dearWords = dearWords.concat(R.splitWords(el)); });
       if (!ctx.reduce) {
         var gild = qa('.gate-gild');
         entrance = gsap.timeline({ defaults: { ease: 'royal' } });
@@ -8284,7 +8500,9 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
           .from(gild, { drawSVG: '50% 50%', duration: 2.2, ease: 'power2.inOut', stagger: 0.15 }, 0.25)
           .from(qa('.gate-lamp'), { y: -60, opacity: 0, duration: 1.8, stagger: 0.15 }, 0.3)
           .from(toranBox, { y: -40, opacity: 0, duration: 1.6 }, 0.35)
-          .from(words, { yPercent: 70, opacity: 0, duration: 1.2, stagger: 0.07 }, 0.7)
+          .from(words, { yPercent: 70, opacity: 0, duration: 1.2, stagger: 0.07 }, 0.7);
+        if (dearWords.length) entrance.from(dearWords, { yPercent: 60, opacity: 0, duration: 1.3, stagger: { amount: 0.5 } }, 0.45);
+        entrance
           .from(foilT, { y: 26, scale: 0.9, opacity: 0, duration: 1.6 }, 0.9)
           .from(mono, { scale: 0.4, opacity: 0, duration: 1.1, ease: 'back.out(1.7)' }, 1.3)
           .from(qa('.gate-rib'), { scaleX: 0, duration: 1.3, ease: 'power3.inOut' }, 1.0)
@@ -8950,9 +9168,11 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         var s = '<rect x="0" y="0" width="400" height="560" fill="url(#darshan-sky)"/>';
         s += '<ellipse cx="200" cy="' + HY + '" rx="210" ry="190" fill="url(#k-halo)" opacity=".16"/>';
         s += '<g class="darshan-stars">';
+        var liteSky = ctx.isMobile();   /* phones: every other star (same random sequence, so the rest of the art is unchanged) */
         for (var i = 0; i < 44; i++) {
-          var x = 46 + rng() * 308, y = 54 + rng() * 260, r = 0.5 + rng() * 1.1;
-          s += '<circle class="darshan-star" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff7d6" style="--d:-' + f(rng() * 4) + 's"/>';
+          var x = 46 + rng() * 308, y = 54 + rng() * 260, r = 0.5 + rng() * 1.1, dl = rng() * 4;
+          if (liteSky && i % 2) continue;
+          s += '<circle class="darshan-star" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff7d6" style="--d:-' + f(dl) + 's"/>';
         }
         s += '</g>';
         s += tree(70, 262, 1) + tree(330, 262, -1);
@@ -9121,6 +9341,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       q('.darshan-arch-in').innerHTML = archSvg;
 
       /* ================= desktop side arches ================= */
+      /* phones never show them (CSS: min-width 1000px only), so drop ~310 invisible SVG nodes there */
+      if (ctx.isMobile()) qa('.darshan-side').forEach(function (el) { el.parentNode.removeChild(el); });
       var SG = { L: 36, R: 264, S: 150, C: 48, B: 420, d: 20, n: 7 };
       var sframe = archFrame(SG, { pearls: 26 });
       qa('.darshan-sopen').forEach(function (el) { el.setAttribute('d', sframe.open); });
@@ -9287,7 +9509,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 
   Royal.copy('decree', {
     sealLabel: { gu: 'મંગલ મહોર — સ્પર્શ કરો', en: 'The seal — tap it' },
-    sealHint: { gu: 'મહોરને સ્પર્શ કરો', en: 'Touch the seal' }
+    sealHint: { gu: 'મહોરને જરા સ્પર્શ કરો', en: 'Give the seal a tap' }
   });
 
   Royal.scene('decree', {
@@ -10117,8 +10339,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 (function () {
   'use strict';
   Royal.copy('procession', {
-    greet: { gu: 'ગજરાજને વધાવો', en: 'Greet the elephant' },
-    drum: { gu: 'ઢોલ વગાડો', en: 'Beat the dhol' },
+    greet: { gu: 'ગજરાજને વધાવો', en: 'Say hello to the elephant' },
+    drum: { gu: 'ઢોલ વગાડો', en: 'Play the dhol' },
     nav: { gu: 'ઉત્સવના ત્રણ દિવસ', en: 'The three days' }
   });
 
@@ -10617,8 +10839,11 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       const spots = [[-112, 640], [116, 660], [-142, 380], [138, 380], [4, 700], [-60, 600], [60, 590], [-150, 520], [150, 520], [0, 560], [-200, 600], [200, 610]];
       const rnd = Royal.rng(7);
       let nh = '';
+      const liteNotes = ctx.isMobile();   /* phones: 7 of 12 notes (the ±200 pair is off screen there anyway) */
       spots.forEach(function (p, i) {
-        nh += '<div class="sangeet-note" style="--x:' + p[0] + ';--y:' + p[1] + ';--s:' + (i % 3 ? 20 : 26) + ';--dx:' + Math.round(rnd() * 40 - 20) + ';--t:' + r1(4.5 + rnd() * 3) + 's;--d:' + r1(-rnd() * 7) + 's">' + (i % 2 ? NOTE1 : NOTE2) + '</div>';
+        const dx = Math.round(rnd() * 40 - 20), t = r1(4.5 + rnd() * 3), d = r1(-rnd() * 7);
+        if (liteNotes && (Math.abs(p[0]) > 180 || i % 3 === 2)) return;
+        nh += '<div class="sangeet-note" style="--x:' + p[0] + ';--y:' + p[1] + ';--s:' + (i % 3 ? 20 : 26) + ';--dx:' + dx + ';--t:' + t + 's;--d:' + d + 's">' + (i % 2 ? NOTE1 : NOTE2) + '</div>';
       });
       notes.innerHTML = nh;
 
@@ -11397,6 +11622,18 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
 (function () {
   'use strict';
 
+  /* ટહુકો — the little ones' note that closes every Gujarati kankotri.
+     {groom} is filled from Royal.data at init; {name} = the guest (personal links only). */
+  Royal.copy('court', {
+    tahukoHead: { gu: 'ટહુકો', en: 'A little note from the kids' },
+    tahukoHi: { gu: 'વહાલા {name},', en: 'Dear {name},' },
+    tahuko: {
+      gu: 'અમારા {groom}ભાઈના લગ્નમાં વહેલા-\u2060વહેલા ને જરૂર-\u2060જરૂર આવજો હોં! સાથે મળીને ખૂબ નાચીશું ને મજા કરીશું.',
+      en: 'Please, please come to our {groom} bhai’s wedding, and come early! We’ll dance and have so much fun together.'
+    },
+    tahukoSign: { gu: '— ઘરનાં નાનાં ભૂલકાં', en: '— the little ones of the family' }
+  });
+
   Royal.scene('court', {
     init: function (root, ctx) {
       var gsap = ctx.gsap, reduce = ctx.reduce, NS = 'http://www.w3.org/2000/svg';
@@ -11744,6 +11981,35 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         } });
       }
 
+      /* ---------------- ટહુકો: the little ones' note ---------------- */
+      var note = ctx.q('.court-note');
+      if (note) {
+        // swap a {key} placeholder in both lines of a hydrated pair, as plain text (slot for slot)
+        var fillIn = function (el, key, pair) {
+          ['gu', 'en'].forEach(function (slot) {
+            var s = el && el.querySelector('[lang="' + slot + '"]');
+            if (s) s.textContent = s.textContent.replace('{' + key + '}', function () { return pair[slot]; });
+          });
+        };
+        var noteText = ctx.q('.court-note-text');
+        fillIn(noteText, 'groom', ctx.data.couple.groom.name);
+        var guest = Royal.guest;
+        if (guest) {   // personal link: the kids greet the guest by name
+          var hi = document.createElement('p');
+          hi.className = 'bi court-note-hi';
+          hi.innerHTML = Royal.bi('ui.court.tahukoHi');
+          fillIn(hi, 'name', { gu: guest, en: guest });
+          note.insertBefore(hi, noteText);
+        }
+        var noteBird = ctx.q('.court-note-bird');
+        note.addEventListener('click', function () {
+          var r = note.getBoundingClientRect();
+          if (!reduce) gsap.fromTo(noteBird, { y: 0 }, { y: -12, duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 3, overwrite: true });
+          ctx.fx.petals.burst(r.left + r.width / 2, r.top + 24, { count: 24, power: 0.8 });
+          ctx.sfx.chime({ freq: 1320 });
+        });
+      }
+
       return {
         enter: function () {},
         leave: function () {}
@@ -11886,6 +12152,11 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       '</svg>';
   }
 
+  /* named links: {name} is filled in as plain text */
+  Royal.copy('finale', {
+    guest: { gu: '{name}, આપની આતુરતાથી રાહ જોઈશું!', en: '{name}, we can\u2019t wait to see you!' }
+  });
+
   Royal.scene('finale', {
     init: function (root, ctx) {
       var gsap = ctx.gsap, R = window.Royal, reduce = ctx.reduce;
@@ -11909,6 +12180,19 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         q('.finale-mono-b').textContent = bN.gu.charAt(0);
         q('.finale-mono-amp').textContent = amp ? amp.en : '';
       }
+
+      /* ---------------- named link: a personal farewell line (plain text, never HTML) ---------------- */
+      var guestEl = q('.finale-guest');
+      if (guestEl && R.guest) {
+        var gp = R.data.ui.finale.guest;   /* runtime pair: lead slot (gu) = English, second slot (en) = Gujarati */
+        [['gu', gp.gu], ['en', gp.en]].forEach(function (p) {
+          var s = document.createElement('span');
+          s.setAttribute('lang', p[0]);
+          s.textContent = String(p[1]).split('{name}').join(R.guest);
+          guestEl.appendChild(s);
+        });
+        guestEl.hidden = false;
+      } else if (guestEl) { guestEl.remove(); guestEl = null; }
 
       /* ---------------- fit the composed still into the visible screen ---------------- */
       var safe = q('.finale-safe'), lock = q('.finale-lock'), top = q('.finale-top'), terrace = q('.finale-terrace'), fit = 1;
@@ -11947,7 +12231,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       /* ---------------- entrance: lanterns rise, palace lights, crest gilds, names bloom, the volley ---------------- */
       var crestK = q('.finale-crest-k'), halo = q('.finale-crest-halo'), rings = qa('.finale-ring circle'), mono = qa('.finale-mono span'),
         nGu = qa('.finale-names [lang="gu"]'), nEn = qa('.finale-names [lang="en"]'), eye = qa('.finale-eyebrow > span'),
-        rest = [q('.finale-date'), q('.finale-div'), q('.finale-title')], wins = qa('.finale-w'),
+        rest = [q('.finale-date'), q('.finale-div'), q('.finale-title')].concat(guestEl ? [guestEl] : []), wins = qa('.finale-w'),
         crown = q('.finale-crest-k [data-part="crown"]');
       if (!reduce) {
         gsap.set([crestK, halo].concat(mono, nGu, nEn, eye, rest), { opacity: 0 });
@@ -12016,7 +12300,27 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   'use strict';
 
   Royal.copy('chrome', {
-    playMusic: { gu: 'સંગીત ચાલુ કરો', en: 'Play the music' }
+    playMusic: { gu: 'સંગીત ચાલુ કરો', en: 'Play the music' },
+    guide: { gu: 'તારીખ, સ્થળ અને નકશો', en: 'Dates, venues & maps' },
+    /* invite someone by name */
+    invH: { gu: 'નામ સાથે આમંત્રણ મોકલો', en: 'Invite someone personally' },
+    invSub: { gu: 'નામ લખો — આમંત્રણ ખૂલતાં જ તેમને નામથી આવકાર મળશે.', en: 'Type their name and the invitation will greet them by name.' },
+    invName: { gu: 'મહેમાનનું નામ', en: 'Guest\u2019s name' },
+    invPh: { gu: 'દા.ત. મહેતા પરિવાર', en: 'e.g. Mehta family' },
+    invPeek: { gu: 'તેમને આ રીતે આવકારીશું', en: 'They will be greeted' },
+    invWa: { gu: 'વોટ્સએપ પર મોકલો', en: 'Send on WhatsApp' },
+    invCopy: { gu: 'લિંક કૉપી કરો', en: 'Copy link' },
+    invMore: { gu: 'અન્ય એપ', en: 'Other apps' },
+    invCopied: { gu: 'વ્યક્તિગત લિંક કૉપી થઈ ગઈ', en: 'Personal link copied' },
+    /* the message ({…} are filled from Royal.data, so every fact stays exact) */
+    dear: { gu: 'પ્રિય {name},', en: 'Dear {name},' },
+    everyone: { gu: 'સ્નેહીજનો', en: 'family & friends' },
+    msgBody: {
+      gu: 'વડીલોના આશીર્વાદથી {groom} અને {bride}ના શુભ લગ્ન {date}ના રોજ {city}માં નિરધાર્યા છે. આપ સહપરિવાર પધારી અમારો આનંદ બેવડો કરશોજી.',
+      en: 'With the blessings of our elders, {both} are getting married on {date} in {city}. Our joy will be complete only with you there. Please come with your family.'
+    },
+    msgLink: { gu: 'આપનું આમંત્રણ', en: 'Your invitation' },
+    msgSign: { gu: 'સ્નેહાધીન, {house}', en: 'With love, {house}' }
   });
 
   var ROMAN = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
@@ -12159,6 +12463,35 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       ctx.on('reveal', function () { setTimeout(measure, 60); });
       measure();
 
+      /* ------------------------------------------------------------------ one-time hint by the menu coin
+         "Dates, venues & maps" — once after the reveal; gone after 8 s or at the first tap; tapping it opens the sheet */
+      var guide = ctx.q('.chrome-guide'), guideState = 0 /* 0 waiting · 1 showing · 2 done */, guideT = 0, guideAt = 0;
+      function guideTap(e) { if (guide && guide.contains(e.target)) return; guideHide(); }
+      function guideHide(keep) {
+        clearTimeout(guideT);
+        if (guide) guide.classList.remove('is-on');
+        if (keep !== true) guideState = 2;
+        W.removeEventListener('click', guideTap, true);
+      }
+      function guideShow() {
+        if (!guide || guideState !== 0) return;
+        if (isOpen) { guideState = 2; return; }
+        /* stagger: wait while the music hint holds the bottom edge */
+        if (invite && invite.classList.contains('is-on')) { clearTimeout(guideT); guideT = setTimeout(guideShow, 1500); return; }
+        guideState = 1; guideAt = Date.now();
+        guide.classList.add('is-on');
+        guideT = setTimeout(guideHide, 8000);
+        W.addEventListener('click', guideTap, { capture: true, passive: true });
+      }
+      /* the music hint wants the same spot: step aside, and come back later if the guest barely saw it */
+      function guideYield() {
+        if (guideState !== 1) return;
+        if (Date.now() - guideAt > 4000) { guideHide(); return; }
+        guideHide(true); guideState = 0; guideT = setTimeout(guideShow, 1500);
+      }
+      if (guide) guide.addEventListener('click', function () { guideHide(); open(); });
+      ctx.on('reveal', function () { if (guideState === 0) { clearTimeout(guideT); guideT = setTimeout(guideShow, 4200); } });
+
       /* ------------------------------------------------------------------ music medallion */
       var A = R.audio || {};
       var inviteT = 0;
@@ -12166,7 +12499,10 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         musicBtn.classList.toggle('is-invite', on);
         if (invite) invite.classList.toggle('is-on', on);
         clearTimeout(inviteT);
-        if (on && invite) inviteT = setTimeout(function () { invite.classList.remove('is-on'); }, 9000);
+        if (on && invite) {
+          guideYield();   /* the two hints share the bottom edge: never both at once */
+          inviteT = setTimeout(function () { invite.classList.remove('is-on'); }, 9000);
+        }
       }
       function syncMusic() {
         var on = !!A.playing;
@@ -12195,7 +12531,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       /* ------------------------------------------------------------------ the royal sheet */
       var isOpen = false, lastFocus = null, tl = null;
       function focusables() {
-        return Array.prototype.slice.call(panel.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+        return Array.prototype.slice.call(panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])'))
           .filter(function (el) { return el.offsetParent !== null || el === closeBtn; });
       }
       function origin() {
@@ -12206,7 +12542,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       }
       function revealItems() {
         return [ctx.q('.chrome-head-crown-wrap'), ctx.q('.chrome-head-title'), ctx.q('.chrome-head-names'), ctx.q('.chrome-head-div')]
-          .concat(ctx.qa('.chrome-sec-h'), [chapList], ctx.qa('.chrome-chaps > li'), ctx.qa('.chrome-day'), [ctx.q('.chrome-foot')]).filter(Boolean);
+          .concat(ctx.qa('.chrome-sec-h'), [chapList], ctx.qa('.chrome-chaps > li'), ctx.qa('.chrome-day'), [ctx.q('.chrome-inv-card'), ctx.q('.chrome-foot')]).filter(Boolean);
       }
       function onKey(e) {
         if (!isOpen) return;
@@ -12221,6 +12557,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       function open() {
         if (isOpen) return;
         isOpen = true;
+        if (guideState < 2) guideHide();   /* the guest found the menu: no hint needed any more */
         lastFocus = D.activeElement;
         if (tl) tl.kill();
         sheet.hidden = false;
@@ -12292,8 +12629,103 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         });
       });
 
+      /* ------------------------------------------------------------------ invite someone by name
+         The family types a name; the guest's link (…#to=<name>) opens with "Dear <name>,".
+         Names are plain text everywhere (textContent / encodeURIComponent), never HTML. */
+      var invSec = ctx.q('.chrome-sec-invite'), invForm = ctx.q('.chrome-inv-form'), invInput = ctx.q('.chrome-inv-input');
+      var invWa = ctx.q('.chrome-inv-wa'), invCopy = ctx.q('.chrome-inv-copy'), invMore = ctx.q('.chrome-inv-more'), invDear = ctx.q('.chrome-inv-dear');
+      /* runtime pairs carry English in the lead slot (gu) and Gujarati in the second (en): turn back to plain { en, gu } */
+      function pair(v) { v = typeof v === 'string' ? R.get(v) : v; return v ? { en: String(v.gu), gu: String(v.en) } : { en: '', gu: '' }; }
+      function put(s, map) { Object.keys(map).forEach(function (k) { s = s.split('{' + k + '}').join(map[k]); }); return s; }
+      function cleanName(v) { return String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48); }
+      function invName() { return invInput ? cleanName(invInput.value) : ''; }
+      /* the message: warm, English first, then Gujarati, then the personal link. rich = WhatsApp *bold* */
+      function invMessage(name, rich) {
+        var b = rich ? '*' : '', ev = pair('ui.chrome.everyone'), dear = pair('ui.chrome.dear'), body = pair('ui.chrome.msgBody');
+        var lnk = pair('ui.chrome.msgLink'), sign = pair('ui.chrome.msgSign'), kr = pair('mantra.krishna');
+        var date = pair('ui.hero.date'), city = pair('ui.hero.city'), house = pair('couple.house');
+        return [
+          kr.en + ' \u00b7 ' + kr.gu.replace(/\u0965/g, '').trim() + ' \ud83d\ude4f',
+          '',
+          b + put(dear.en, { name: name || ev.en }) + b,
+          put(body.en, { both: b + pair('couple.both').en + b, date: b + date.en + b, city: city.en }),
+          '',
+          b + put(dear.gu, { name: name || ev.gu }) + b,
+          put(body.gu, { groom: pair('couple.groom.full').gu, bride: pair('couple.bride.full').gu, date: date.gu, city: city.gu }),
+          '',
+          lnk.en + ' \u00b7 ' + lnk.gu + ':',
+          R.inviteUrl(name),
+          '',
+          put(sign.en, { house: house.en }) + ' \u00b7 ' + put(sign.gu, { house: house.gu })
+        ].join('\n');
+      }
+      function invWaUrl(name) { return R.waUrl(invMessage(name, true)); }   /* core helper: the WhatsApp link lives with the maps link */
+      function invSync() {
+        var name = invName(), d = R.data.ui.chrome.dear, ev = R.data.ui.chrome.everyone;   /* runtime pairs: gu = English lead */
+        if (invWa) invWa.href = invWaUrl(name);
+        if (invDear) {
+          invDear.textContent = '';
+          [['gu', put(d.gu, { name: name || ev.gu })], ['en', put(d.en, { name: name || ev.en })]].forEach(function (p) {
+            var s = D.createElement('span'); s.setAttribute('lang', p[0]); s.textContent = p[1]; invDear.appendChild(s);
+          });
+        }
+      }
+      function copyText(text) {
+        function legacy() {
+          var ta = D.createElement('textarea'), ok = false;
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
+          panel.appendChild(ta); ta.select();
+          try { ta.setSelectionRange(0, text.length); ok = D.execCommand('copy'); } catch (err) { ok = false; }
+          ta.remove(); return ok;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(); });
+        }
+        return Promise.resolve(legacy());
+      }
+      if (invSec && invInput) {
+        var ph = pair('ui.chrome.invPh');
+        invInput.placeholder = ph.en + ' \u00b7 ' + ph.gu;
+        invInput.addEventListener('input', invSync);
+        /* Enter (or the keyboard's Send key) = Send on WhatsApp */
+        invForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          invSync();
+          if (invWa) invWa.click();
+        });
+        if (invWa) invWa.addEventListener('click', function () { invSync(); try { invInput.blur(); } catch (err) { /* ignore */ } });
+        invCopy.addEventListener('click', function () {
+          var url = R.inviteUrl(invName());
+          copyText(url).then(function (ok) {
+            try { invCopy.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+            R.toast(ok ? R.data.ui.chrome.invCopied : url);
+          });
+        });
+        if (navigator.share && invMore) {
+          invMore.hidden = false;
+          invMore.addEventListener('click', function () {
+            navigator.share({ text: invMessage(invName(), false) }).catch(function () {});
+          });
+        }
+        invSync();
+      }
+      /* open the sheet straight at the invite section (…/#invite, for the family) */
+      function openInvite() {
+        if (!invSec) { open(); return; }
+        open();
+        var top = invSec.getBoundingClientRect().top - scrollBox.getBoundingClientRect().top + scrollBox.scrollTop - 14;
+        scrollBox.scrollTop = Math.max(0, Math.round(top));
+        /* phones: no keyboard jumping up uninvited; desktop: ready to type */
+        if (!W.matchMedia('(pointer: coarse)').matches) setTimeout(function () { if (isOpen) { try { invInput.focus({ preventScroll: true }); } catch (err) { /* ignore */ } } }, 650);
+      }
+      function wantsInvite() { return /^#invite\b/i.test(location.hash || ''); }
+      /* guests never see the invite tool: it appears only when the page is opened with #invite (the family's link) */
+      if (invSec && !wantsInvite()) invSec.hidden = true;
+      ctx.on('reveal', function () { if (wantsInvite()) { guideState = 2; setTimeout(openInvite, 1400); } });
+      W.addEventListener('hashchange', function () { if (!wantsInvite()) return; if (invSec) invSec.hidden = false; if (R.revealed) openInvite(); });
+
       /* expose for debugging / other modules */
-      R.chrome = { open: open, close: close, isOpen: function () { return isOpen; } };
+      R.chrome = { open: open, close: close, isOpen: function () { return isOpen; }, invite: openInvite, inviteMessage: invMessage, inviteWhatsApp: invWaUrl };
 
       return {};
     }
