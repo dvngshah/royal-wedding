@@ -6680,7 +6680,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     R.on('reveal', function () { armed = true; last = Date.now(); });
     /* phones: stop endless CSS animations on big elements (slow mandala spins, glows) — they hold large GPU layers */
     R.on('reveal', function () {
-      if (!R.isMobile()) return;
+      if (!R.isMobile() && !W.matchMedia('(hover:none) and (pointer:coarse)').matches) return;
       setTimeout(function () {
         try {
           const big = W.innerWidth * W.innerHeight * 0.3;
@@ -6855,11 +6855,12 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   const ramp = function (st, t) { const n = st.length - 1, x = clamp(t, 0, 1) * n, i = Math.min(n - 1, x | 0); return mix(st[i], st[i + 1], x - i); };
   const WHITE = [255, 255, 255];
   const reduced = function () { return !!R.reduce; };
-  let MOBILE = isMobile(), CAP = caps(), errs = 0;
+  function touchOnly() { try { return W.matchMedia('(hover:none) and (pointer:coarse)').matches; } catch (e) { return false; } }
+  let MOBILE = isMobile(), LITE = touchOnly(), CAP = caps(), errs = 0;
   function isMobile() { try { return R.isMobile ? R.isMobile() : W.innerWidth < 768; } catch (e) { return W.innerWidth < 768; } }
-  function caps() { return MOBILE ? { petals: 40, sparks: 50, conf: 90, fw: 160, emb: 40 } : { petals: 260, sparks: 260, conf: 600, fw: 900, emb: 240 }; }
+  function caps() { return (MOBILE || LITE) ? { petals: 40, sparks: 50, conf: 90, fw: 160, emb: 40 } : { petals: 260, sparks: 260, conf: 600, fw: 900, emb: 240 }; }
   function dprFor(w, h) {
-    let d = Math.min(W.devicePixelRatio || 1, MOBILE ? 1 : 1.5);
+    let d = Math.min(W.devicePixelRatio || 1, (MOBILE || LITE) ? 1 : 1.5);
     const max = MOBILE ? 0.9e6 : 2.6e6;
     if (w * h * d * d > max) d = Math.max(0.75, Math.sqrt(max / (w * h)));
     return d;
@@ -7320,6 +7321,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     if (!this.o.paused) this.start();
   }
   Layer.prototype.measure = function () {
+    if (!reduced() && !this.visible()) return false;   /* asleep: stay tiny until it is on screen again */
     const w = this.box.clientWidth, h = this.box.clientHeight;
     if (!w || !h || (w === this.w && h === this.h)) return false;
     this.w = w; this.h = h; this.dpr = dprFor(w, h);
@@ -7855,7 +7857,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   function layer(box, type, opts) {
     if (!box || !box.appendChild) { console.warn('[Royal.fx] layer(): no container for "' + type + '"'); return stubHandle(type); }
     if (!TYPES[type]) { console.warn('[Royal.fx] layer(): unknown type "' + type + '" — use ' + Object.keys(TYPES).join(', ')); return stubHandle(type); }
-    if (MOBILE) return stubHandle(type);   /* phones: no per-scene effect canvases at all (memory) */
+    if (MOBILE || LITE) return stubHandle(type);   /* phones: no per-scene effect canvases at all (memory) */
     let L;
     try { L = new Layer(box, type, opts); } catch (e) { fail(e); return stubHandle(type); }
     const h = {
