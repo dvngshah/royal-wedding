@@ -10,6 +10,7 @@ var gone = false, hash = l.hash, extra = l.search.replace(/[?&](full|light)\b(=[
 try { history.replaceState(null, '', l.pathname.replace(/full(\.html)?$/, '') + l.search + hash); } catch (e) {}
 function light() {
 if (gone) return; gone = true; set('kk-try', null); set('kk-light', now());
+try { if (w.kkTapped) w.sessionStorage.setItem('kk-in', '1'); } catch (e) {}
 l.replace(l.pathname.replace(/full(\.html)?$/, '') + '?light' + (extra ? '&' + extra : '') + hash);
 }
 function ready() { return !!(w.Royal && w.Royal._ready); }
@@ -28,7 +29,7 @@ setTimeout(function () { if (!ready() && !d.hidden) light(); }, 7000);
 <meta property="og:title" content="Devang &amp; Dhroovi · Wedding Invitation · શુભ વિવાહ">
 <meta property="og:description" content="Thursday, 28 January 2027 · Ahmedabad — ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭ · અમદાવાદ">
 <meta property="og:url" content="https://dvngshah.github.io/royal-wedding/">
-<meta property="og:image" content="https://dvngshah.github.io/royal-wedding/assets/og-2.jpg">
+<meta property="og:image" content="https://dvngshah.github.io/royal-wedding/assets/og-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -455,6 +456,7 @@ html{font-synthesis-style:none}
 /* personal greeting (named links only): a handwritten "Dear …," above the kicker */
 .scene-gate .gate-dear{gap:.08em;width:100%;max-width:min(272px,72vw);margin:0;text-shadow:0 2px 14px rgba(10,2,4,.85);text-wrap:balance;word-break:break-word;overflow-wrap:anywhere}
 .scene-gate .gate-dear[hidden]{display:none}
+.scene-gate.is-long .gate-dear{max-width:min(330px,86vw)}
 .scene-gate .gate-dear > [lang] *{font-family:inherit}   /* the split words must not fall back to :lang() fonts */
 .scene-gate .gate-dear > [lang="gu"]{font-family:var(--f-script);font-size:clamp(28px,7.8vw,44px);line-height:1.16;color:var(--gold-100);letter-spacing:0}
 .scene-gate .gate-dear > [lang="en"]{font-family:var(--f-gu);font-size:clamp(15px,4vw,19px);font-weight:600;line-height:1.45;color:var(--cream)}
@@ -532,6 +534,9 @@ html{font-synthesis-style:none}
   .scene-gate .gate-glow,.scene-gate .gate-seal-halo,.scene-gate .gate-cta > span,.scene-gate .gate-loading{animation:none}
 }
 .reduce .scene-gate .gate-glow,.reduce .scene-gate .gate-seal-halo,.reduce .scene-gate .gate-cta > span{animation:none}
+.scene-gate.is-long .gate-dear > [lang="gu"]{font-size:clamp(21px,5.6vw,27px)}
+.scene-gate.is-long .gate-dear > [lang="en"]{font-size:13.5px}
+@media (max-height:700px){.scene-gate.is-long .gate-kicker{display:none}}
 
 /* ==== src/scenes/hero/scene.css ==== */
 /* ============ HERO — the lamp-lit mandir on a full-moon night ============
@@ -5920,7 +5925,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
               <p class="bi bi-small chrome-inv-sub" data-t="ui.chrome.invSub"></p>
               <form class="chrome-inv-form" action="#" autocomplete="off" novalidate>
                 <label class="bi chrome-inv-label" for="chrome-inv-name" data-t="ui.chrome.invName"></label>
-                <input id="chrome-inv-name" class="chrome-inv-input" type="text" name="guest" maxlength="48" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send">
+                <input id="chrome-inv-name" class="chrome-inv-input" type="text" name="guest" maxlength="80" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send">
                 <div class="chrome-inv-peek" aria-hidden="true">
                   <span class="bi bi-row chrome-inv-peek-h" data-t="ui.chrome.invPeek"></span>
                   <span class="bi chrome-inv-dear"></span>
@@ -6390,12 +6395,12 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
   R.guest = (function () {
     let n = '';
     try { n = new URLSearchParams(location.hash.replace(/^#/, '')).get('to') || qs.get('to') || ''; } catch (e) {}
-    return String(n).replace(/[\u0000-\u001f\u007f<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48);
+    return String(n).replace(/[\u0000-\u001f\u007f<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(/[\ud800-\udbff]$/, '');
   })();
   /* the link to send one guest: this page's address (no query, no hash) + #to=<name> */
   R.inviteUrl = function (name) {
     const base = location.href.split('#')[0].split('?')[0];
-    name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+    name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(/[\ud800-\udbff]$/, '');
     return name ? base + '#to=' + encodeURIComponent(name) : base;
   };
   /* path of a file under assets/ that works in the built page and in preview/<scene>.html:  Royal.asset('img/hero-mandir.webp') */
@@ -6747,8 +6752,10 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
     const rec = R.scenes[id] = { id: id, el: el, api: null, failed: false, missing: false };
     if (!def || typeof def.init !== 'function') { rec.missing = true; return rec; }
     const ctx = rec.ctx = makeCtx(el, id);
+    const t0 = performance.now();
     try { rec.api = def.init(el, ctx) || {}; el.classList.add('is-init'); }
     catch (e) { rec.failed = true; el.classList.add('scene-failed'); console.error('[Royal] scene "' + id + '" failed to init:', e); }
+    rec.ms = Math.round(performance.now() - t0);          /* for tools: Royal.scenes.<id>.ms */
     return rec;
   }
   function observeScenes() {
@@ -6916,12 +6923,20 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       if (rec.failed) { gate.remove(); R.hasGate = false; html.classList.remove('is-locked'); }
     }
     const fonts = (D.fonts && D.fonts.ready) ? D.fonts.ready : Promise.resolve();
-    Promise.race([fonts, R.wait(2800)]).then(function () {
-      each(D, '[data-scene]', function (el) { if (el.getAttribute('data-scene') !== 'gate') initOne(el); });
-      R.on('reveal', setupReveals); observeScenes(); refresh();
-      R._ready = true; R.emit('ready');
-      if (!R.hasGate) { R.open({ silent: true }); R.reveal(); R.emit('gate:done'); }
-      W.addEventListener('load', refresh); setTimeout(refresh, 1500);
+    /* with a door in front, the rest starts only when the door can be tapped (gate emits 'gate:tappable'), so nothing slows the door itself */
+    const door = R.hasGate && !R.debug.on ? Promise.race([new Promise(function (r) { R.on('gate:tappable', r); }), R.wait(2500)]) : Promise.resolve();
+    Promise.all([door, Promise.race([fonts, R.wait(1500)])]).then(function () {
+      const rest = [];
+      each(D, '[data-scene]', function (el) { if (el.getAttribute('data-scene') !== 'gate') rest.push(el); });
+      /* one scene per turn, so the door stays alive and tappable while the rest gets ready behind it */
+      (function next() {
+        const el = rest.shift();
+        if (el) { initOne(el); requestAnimationFrame(function () { setTimeout(next, 0); }); return; }
+        R.on('reveal', setupReveals); observeScenes(); refresh();
+        R._ready = true; R.emit('ready');
+        if (!R.hasGate) { R.open({ silent: true }); R.reveal(); R.emit('gate:done'); }
+        W.addEventListener('load', refresh); setTimeout(refresh, 1500);
+      })();
     });
   };
 
@@ -8185,7 +8200,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       var hl = q('.gate-seal-hl'), hr = q('.gate-seal-hr'), bed = q('.gate-seal-bed');
       var loading = q('.gate-loading'), cta = q('.gate-cta');
       var call = q('.gate-call'), couple = q('.gate-couple'), toranBox = q('.gate-toran');
-      var G = null, ready = false, opened = false, entrance = null, dust = null;
+      var G = null, ready = false, opened = false, tapped = false, entrance = null, dust = null;
 
       /* ------------------------------------------------------------------ a personal greeting (…/#to=Mehta%20family)
          "Dear Mehta family," is the first line the guest reads. Plain text only (textContent), never HTML. */
@@ -8201,6 +8216,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         });
         dear.hidden = false;
         root.classList.add('has-dear');
+        if (R.guest.length > 26) root.classList.add('is-long');      /* a whole family's name: smaller letters, wider lines */
       } else if (dear) dear.remove();
       /* ---- monogram from the couple's first letters (data, never typed) ---- */
       var gEn = String(ctx.get('couple.groom.name.gu') || ''), bEn = String(ctx.get('couple.bride.name.gu') || '');   /* lead slot = English */
@@ -8325,11 +8341,12 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
           .from(loading, { opacity: 0, y: 10, duration: 0.8 }, 1.9)
           .from(q('.gate-couple'), { opacity: 0, y: 12, duration: 1 }, 2.1);
       }
-      var entranceEnd = 2.6;
+      if (entrance) entrance.timeScale(1.7);      /* quick to arrive: nobody should wait at the door */
 
       function showCta() {
         root.classList.add('is-ready');
         btn.disabled = false;
+        requestAnimationFrame(function () { setTimeout(function () { R.emit('gate:tappable'); }, 350); });
         btn.setAttribute('aria-label', cta.textContent);
         loading.setAttribute('aria-hidden', 'true');
         if (ctx.reduce) { gsap.set(loading, { autoAlpha: 0 }); gsap.set(cta, { opacity: 1 }); return; }
@@ -8338,11 +8355,22 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
           .fromTo(cta, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1, ease: 'royal' }, 0.4)
           .add(function () { var r = btn.getBoundingClientRect(); ctx.fx.sparkle(r.left + r.width / 2, r.bottom - 20, { count: 10, spread: r.width * 0.5 }); }, 0.6);
       }
+      /* the seal can be tapped as soon as it has landed. If the rest of the page is still getting ready,
+         the song starts at once and the doors open the moment everything is there */
+      if (entrance) setTimeout(showCta, 1500); else showCta();
       ctx.on('ready', function () {
         if (ready) return; ready = true;
-        var wait = entrance ? Math.max(0, entranceEnd - entrance.time()) : 0;
-        if (wait > 0) gsap.delayedCall(wait, showCta); else showCta();
+        if (tapped) openGate();
       });
+      function tap() {
+        if (opened || tapped) return;
+        if (ready) { openGate(); return; }
+        tapped = true; W.kkTapped = true;
+        R.audio.play();
+        gsap.to(cta, { opacity: 0, duration: 0.25 });
+        gsap.set(loading, { y: 0 }); gsap.to(loading, { autoAlpha: 1, duration: 0.3, delay: 0.2 });
+        gsap.to(sealArt, { scale: 1.07, duration: 0.55, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      }
 
       /* ------------------------------------------------------------------ the opening */
       function finish() {
@@ -8356,6 +8384,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         ctx.sfx.bell({ freq: 392, gain: 0.22, dur: 6 });
         ctx.sfx.drum({ gain: 0.55 });
         btn.setAttribute('aria-disabled', 'true');
+        gsap.killTweensOf([sealArt, loading, cta]);
         if (entrance) entrance.progress(1);
         if (ctx.reduce) {
           R.reveal();
@@ -8410,7 +8439,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
           .to(root, { opacity: 0, duration: 0.85, ease: 'power1.inOut' }, 2.3)
           .add(finish, 3.2);
       }
-      btn.addEventListener('click', openGate);
+      btn.addEventListener('click', tap);
 
       if (ctx.reduce) { gsap.set(q('.gate-veil'), { opacity: 0 }); }
 
@@ -9932,13 +9961,26 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       }
       function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
       /* the yellow ply: short slanting strokes where it crosses in front of the red cord, like a real twist */
-      function ply(p, amp, wl) {
-        var L = p.getTotalLength(), d = '';
+      function ply(path, amp, wl) {
+        /* plain arithmetic along the cord: asking the browser for each point of a 5,000 px path froze phones for many seconds */
+        var v = path.match(/[MLC]|-?[\d.]+/g), i = 0, x = 0, y = 0, X = [], Y = [], S = [], L = 0, d = '', j = 0;
+        function to(nx, ny) { if (X.length) L += Math.hypot(nx - x, ny - y); x = nx; y = ny; X.push(x); Y.push(y); S.push(L); }
+        while (i < v.length) {
+          var c = v[i++], a = [];
+          while (i < v.length && !/[MLC]/.test(v[i])) a.push(+v[i++]);
+          if (c === 'M') { if (!X.length || Math.hypot(a[0] - x, a[1] - y) > 0.01) to(a[0], a[1]); }
+          else if (c === 'L') to(a[0], a[1]);
+          else for (var q = 1, x0 = x, y0 = y; q <= 48; q++) {
+            var t = q / 48, m = 1 - t;
+            to(m * m * m * x0 + 3 * m * m * t * a[0] + 3 * m * t * t * a[2] + t * t * t * a[4], m * m * m * y0 + 3 * m * m * t * a[1] + 3 * m * t * t * a[3] + t * t * t * a[5]);
+          }
+        }
         function at(s, k) {
           s = Math.max(0, Math.min(L, s));
-          var q = p.getPointAtLength(s), a = p.getPointAtLength(Math.max(0, s - 0.6)), e = p.getPointAtLength(Math.min(L, s + 0.6));
-          var tx = e.x - a.x, ty = e.y - a.y, tl = Math.hypot(tx, ty) || 1;
-          return n(q.x - ty * k * amp / tl) + ' ' + n(q.y + tx * k * amp / tl);
+          while (j > 0 && S[j] > s) j--;
+          while (j < S.length - 2 && S[j + 1] < s) j++;
+          var w = S[j + 1] - S[j] || 1, f = (s - S[j]) / w, tx = (X[j + 1] - X[j]) / w, ty = (Y[j + 1] - Y[j]) / w;
+          return n(X[j] + (X[j + 1] - X[j]) * f - ty * k * amp) + ' ' + n(Y[j] + (Y[j + 1] - Y[j]) * f + tx * k * amp);
         }
         for (var s = wl * 0.5; s < L; s += wl) d += 'M' + at(s - wl * 0.42, -1) + 'L' + at(s - wl * 0.14, -0.45) + 'L' + at(s + wl * 0.14, 0.45) + 'L' + at(s + wl * 0.42, 1);
         return d;
@@ -9978,7 +10020,8 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
         }
         mk('path', { 'class': 'mangalik-t-sh', d: all, transform: 'translate(1.6 2.6)' }, gAll);
         mk('path', { 'class': 'mangalik-t-ed', d: all }, gAll);
-        var red = mk('path', { 'class': 'mangalik-t-rd', d: all }, gAll), twist = ply(red, 2.5, 8.5);
+        mk('path', { 'class': 'mangalik-t-rd', d: all }, gAll);
+        var twist = ply(all, 2.5, 8.5);
         mk('path', { 'class': 'mangalik-t-gr', d: twist }, gAll);
         mk('path', { 'class': 'mangalik-t-sa', d: twist }, gAll);
         mk('path', { 'class': 'mangalik-t-sb', d: twist, transform: 'translate(-.4 -.7)' }, gAll);
@@ -11009,7 +11052,7 @@ html.reduce #chrome .chrome-music.is-invite .chrome-music-pulse{opacity:.9;trans
       /* runtime pairs carry English in the lead slot (gu) and Gujarati in the second (en): turn back to plain { en, gu } */
       function pair(v) { v = typeof v === 'string' ? R.get(v) : v; return v ? { en: String(v.gu), gu: String(v.en) } : { en: '', gu: '' }; }
       function put(s, map) { Object.keys(map).forEach(function (k) { s = s.split('{' + k + '}').join(map[k]); }); return s; }
-      function cleanName(v) { return String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48); }
+      function cleanName(v) { return String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(/[\ud800-\udbff]$/, ''); }
       function invName() { return invInput ? cleanName(invInput.value) : ''; }
       /* the message: warm, English first, then Gujarati, then the personal link. rich = WhatsApp *bold* */
       function invMessage(name, rich) {
