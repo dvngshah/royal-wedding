@@ -18,7 +18,10 @@ set('kk-try', now());
 w.addEventListener('pagehide', function () { set('kk-try', null); });
 d.addEventListener('visibilitychange', function () { set('kk-try', d.hidden ? null : now()); });
 w.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && !ready()) light(); }, true);
-setTimeout(function () { if (!ready() && !d.hidden) light(); }, 7000);
+setTimeout(function check() {
+if (ready()) return; if (!d.hidden) return light();
+d.addEventListener('visibilitychange', function back() { if (d.hidden) return; d.removeEventListener('visibilitychange', back); setTimeout(check, 5000); });
+}, 7000);
 })(window, document, location);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
