@@ -1,0 +1,5 @@
+shrinathji-900.jpg, shrinathji-600.jpg
+  Cropped and resized from "Shreenathji USA.JPG" by Lalbal (2007), released into the public domain.
+  Source: https://commons.wikimedia.org/wiki/File:Shreenathji_USA.JPG
+  The untouched original is kept in ../downloads/shrinathji/ (outside the published site).
+Everything else in this folder is original art baked from the sources in art/ with tools/bake.mjs.
