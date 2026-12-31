@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Devang Dhroovi//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sangeet-2027@devang-dhroovi.wedding
+DTSTAMP:20261231T000000Z
+DTSTART:20270126T133000Z
+DTEND:20270126T173000Z
+SUMMARY:Sangeet Sandhya · સંગીત સંધ્યા — Devang 
+ & Dhroovi
+LOCATION:Sakamba Party Plot\, Manav Mandir\, Memnagar\, Ahmedabad
+DESCRIPTION:A joyful evening of music and dance with both our families 
+ — do join us!\nબંને પરિવારો સાથે સૂ
+ ર\, તાલ અને નૃત્યની આનંદભરી 
+ સાંજ — આપ જરૂર જોડાજો!\nhttps://www.go
+ ogle.com/maps/search/?api=1&query=Sakamba%20Party%20Plot%2C%20Memnagar%2
+ C%20Ahmedabad
+END:VEVENT
+END:VCALENDAR

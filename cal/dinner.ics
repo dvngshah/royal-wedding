@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Devang Dhroovi//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:dinner-2027@devang-dhroovi.wedding
+DTSTAMP:20261231T000000Z
+DTSTART:20270128T133000Z
+DTEND:20270128T163000Z
+SUMMARY:Bhojan Samarambh · ભોજન સમારંભ — Devang & 
+ Dhroovi
+LOCATION:Pacific Green Party Plot\, Vedant Kadam Bunglows Road\, S. P. Ri
+ ng Road\, Ognaj\, Ahmedabad
+DESCRIPTION:Bless the newly-weds\, then stay and celebrate with us over d
+ inner.\nનવદંપતીને આશીર્વાદ આપી\,
+  અમારી સાથે સ્નેહભોજનનો આન
+ ંદ માણજો.\nhttps://www.google.com/maps/search/?api=1&query
+ =Pacific%20Green%20Party%20Plot%2C%20Ognaj%2C%20Ahmedabad
+END:VEVENT
+END:VCALENDAR

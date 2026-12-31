@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Devang Dhroovi//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:jaan-2027@devang-dhroovi.wedding
+DTSTAMP:20261231T000000Z
+DTSTART:20270128T083000Z
+DTEND:20270128T103000Z
+SUMMARY:Jaan Prasthan · જાન પ્રસ્થાન — Devang & 
+ Dhroovi
+LOCATION:Pacific Green Party Plot\, Vedant Kadam Bunglows Road\, S. P. Ri
+ ng Road\, Ognaj\, Ahmedabad
+DESCRIPTION:Join the groom’s procession as it sets out to the beat of d
+ hol and shehnai!\nઢોલ-શરણાઈના સૂરે ધામ
+ ધૂમથી જાન પ્રસ્થાન — આપ પણ જ
+ ાનૈયા બનીને જોડાજો!\nhttps://www.google.
+ com/maps/search/?api=1&query=Pacific%20Green%20Party%20Plot%2C%20Ognaj%2
+ C%20Ahmedabad
+END:VEVENT
+BEGIN:VEVENT
+UID:hastmelap-2027@devang-dhroovi.wedding
+DTSTAMP:20261231T000000Z
+DTSTART:20270128T124500Z
+DTEND:20270128T133000Z
+SUMMARY:Hast Melap · હસ્ત મેળાપ — Devang & Dhroovi
+LOCATION:Pacific Green Party Plot\, Vedant Kadam Bunglows Road\, S. P. Ri
+ ng Road\, Ognaj\, Ahmedabad
+DESCRIPTION:Before the sacred fire\, two hands and two hearts become one 
+ — come bless them.\nઅગ્નિની સાક્ષીએ બે
+  હાથ અને બે હૈયાંનું પવિત્ર 
+ મિલન — આશીર્વાદ આપવા પધારજ
+ ો.\nhttps://www.google.com/maps/search/?api=1&query=Pacific%20Green%20
+ Party%20Plot%2C%20Ognaj%2C%20Ahmedabad
+END:VEVENT
+BEGIN:VEVENT
+UID:dinner-2027@devang-dhroovi.wedding
+DTSTAMP:20261231T000000Z
+DTSTART:20270128T133000Z
+DTEND:20270128T163000Z
+SUMMARY:Bhojan Samarambh · ભોજન સમારંભ — Devang & 
+ Dhroovi
+LOCATION:Pacific Green Party Plot\, Vedant Kadam Bunglows Road\, S. P. Ri
+ ng Road\, Ognaj\, Ahmedabad
+DESCRIPTION:Bless the newly-weds\, then stay and celebrate with us over d
+ inner.\nનવદંપતીને આશીર્વાદ આપી\,
+  અમારી સાથે સ્નેહભોજનનો આન
+ ંદ માણજો.\nhttps://www.google.com/maps/search/?api=1&query
+ =Pacific%20Green%20Party%20Plot%2C%20Ognaj%2C%20Ahmedabad
+END:VEVENT
+END:VCALENDAR
